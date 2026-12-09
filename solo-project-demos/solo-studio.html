@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<title>СОЛО — идеи, которые можно запустить одному</title>
+<style>
+:root{color-scheme:dark;--bg:#100e17;--panel:#1a1724;--line:#383145;--text:#fbf8ff;--muted:#c0b7d0;--accent:#d9ff83;--purple:#bc9cff;--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button,a,input,select,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}a{color:inherit;text-decoration:none}button{color:inherit;background:none;border:0}h1,h2,h3,p{margin:0}small{font-size:.84rem}::selection{background:var(--accent);color:#171522}[hidden]{display:none!important}
+.shell{max-width:1392px;margin:auto;padding:0 var(--pad)}.top{position:sticky;z-index:5;top:0;background:#100e17ed;backdrop-filter:blur(16px);border-bottom:1px solid #30283e}.top .shell{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{display:flex;gap:10px;align-items:center;font-size:1.28rem;font-weight:900;letter-spacing:-.05em}.logo i{color:#191426;background:var(--accent);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-style:normal}.nav{display:flex;align-items:center;gap:23px;font-size:.88rem;color:var(--muted)}.nav a:hover{color:white}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-size:.88rem;font-weight:700;white-space:nowrap;transition:background .16s,border-color .16s,transform .16s}.btn:hover{border-color:var(--purple);background:#282038}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#181d13}.btn.primary:hover{background:#eaffb5}.btn[aria-pressed=true]{border-color:#b69bff;background:#392a55;color:#f5eaff}.btn.square{width:42px;padding:0;font-size:1.25rem}.btn svg,.glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mono{font:700 .75rem/1.3 Consolas,monospace;text-transform:uppercase;letter-spacing:.13em}
+.hero{margin-top:24px;min-height:400px;position:relative;overflow:hidden;isolation:isolate;border:1px solid #413454;border-radius:26px;background:radial-gradient(ellipse at 82% 55%,#8745e15c,transparent 58%),linear-gradient(112deg,#20142e 1%,#271641 55%,#362259 100%);display:flex;align-items:center}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#d5b9ff34 1px,transparent 1.2px);background-size:18px 18px;mask-image:linear-gradient(100deg,transparent 10%,#000 85%)}.hero-copy{width:64%;padding:clamp(23px,5vw,67px);position:relative;z-index:1}.hero .mono{color:#d8bfff}.hero h1{font-size:clamp(2.6rem,6.1vw,6.1rem);letter-spacing:-.087em;line-height:.96;margin:19px 0 17px;font-weight:880}.hero h1 em{display:block;color:var(--accent);font-style:normal}.hero p{max-width:490px;color:#e3d6f1;margin-bottom:25px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.orbit{position:absolute;right:2%;top:50%;width:41%;max-width:525px;aspect-ratio:1.15;transform:translateY(-50%);pointer-events:none}.orbit-ring{position:absolute;inset:16% 5%;border:1px solid #c7a6ff62;border-radius:50%;transform:rotate(-25deg)}.orbit-ring:nth-child(2){inset:4% 19%;transform:rotate(38deg);border-color:#a983f169}.orbit-core{position:absolute;inset:25% 24%;display:grid;place-items:center;filter:drop-shadow(0 13px 27px #170e337e)}.orbit-core i{position:absolute;background:linear-gradient(145deg,#eee4ff,#b691ff 50%,#6a3bab);width:74%;aspect-ratio:1.02;border-radius:21%;transform:rotate(-16deg);box-shadow:inset 0 1px 3px #fff,0 11px #58338a,0 17px #402066}.orbit-core svg{position:relative;width:45%;height:45%;color:#281547;stroke-width:1.35;transform:rotate(-16deg)}.spark{position:absolute;color:var(--accent);font-size:clamp(24px,4vw,61px);text-shadow:0 0 24px #d9ff8380}.spark.a{right:12%;top:14%}.spark.b{left:10%;bottom:16%;font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 47px;border:1px solid var(--line);border-radius:15px;background:#181522}.stats div{padding:13px 18px;display:flex;align-items:center;gap:12px;min-width:0}.stats div+div{border-left:1px solid var(--line)}.stats b{font-size:1.37rem;letter-spacing:-.05em;color:var(--purple);white-space:nowrap}.stats span{color:var(--muted);font-size:.83rem}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:17px}.section-head h2,.calc h2{font-size:clamp(1.95rem,4vw,3.55rem);line-height:1;letter-spacing:-.065em}.section-head p,.calc p{color:var(--muted);margin-top:8px}.search{display:flex;align-items:center;gap:9px;min-width:min(100%,250px);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#191522;color:var(--muted)}.search input{width:100%;min-width:0;background:none;color:white;border:0}.search kbd{font:12px Consolas;border:1px solid var(--line);padding:3px 6px;border-radius:4px}
+.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs .btn{min-height:36px;border-radius:100px;padding:5px 12px}.count{color:var(--muted);font-size:.83rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{--art:#bea2ff;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:transform .2s,border-color .2s}.card:hover{border-color:var(--art);transform:translateY(-3px)}.art{height:132px;color:#191427;background:var(--art);display:grid;place-items:center;position:relative;overflow:hidden}.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 20px,#190f2622 21px 22px),repeating-linear-gradient(0deg,transparent 0 20px,#190f2622 21px 22px);mask-image:linear-gradient(100deg,transparent,#000)}.art-object{position:relative;width:110px;height:68px;display:grid;place-items:center;border:1px solid #191427;border-radius:12px;background:#fff9ef;box-shadow:6px 6px #191427;transform:rotate(-8deg)}.art-object svg{width:40px;height:40px;stroke-width:1.4}.art-object:after{content:"";position:absolute;inset:-8px 10px 8px -8px;z-index:-1;border:1px solid #23193650;border-radius:12px}.card-save{position:absolute;right:10px;top:10px;color:#171322;border:1px solid #20152a60;background:#ffffffa8;border-radius:9px;width:35px;height:35px;display:grid;place-items:center}.card-save:hover,.card-save[aria-pressed=true]{background:#20152a;color:#fff}.card-save[aria-pressed=true] svg{fill:currentColor}.card-main{padding:16px;display:flex;flex:1;flex-direction:column;gap:9px}.card .mono{color:var(--art);letter-spacing:.07em}.card h3{font-size:1.26rem;line-height:1.12;letter-spacing:-.04em}.card p{color:var(--muted);font-size:.9rem;flex:1}.price{font-weight:770;margin:3px 0 1px}.price small{font-weight:500;color:var(--muted)}.card-actions{display:flex;gap:7px}.card-actions .btn:first-child{flex:1}
+.empty{grid-column:1/-1;color:var(--muted);border:1px dashed var(--line);border-radius:16px;padding:25px}.calc{margin:45px 0;display:grid;grid-template-columns:1fr 1.12fr;gap:30px;padding:clamp(20px,4vw,38px);background:linear-gradient(138deg,#222135,#28213b);border:1px solid #4b3b62;border-radius:20px}.calc .mono{color:var(--accent);margin-bottom:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;align-content:start;gap:5px;font-size:.87rem;color:var(--muted)}.field.full{grid-column:1/-1}.field input,.field select{width:100%;min-height:40px;padding:7px 10px;border:1px solid #625477;background:#151221;color:var(--text);border-radius:8px}.calc-output{display:block;margin-top:12px;font-size:clamp(1.5rem,4vw,2.45rem);font-weight:850;letter-spacing:-.055em;color:var(--accent);overflow-wrap:anywhere}.calc small{color:var(--muted)}footer{border-top:1px solid var(--line);padding:20px 0 82px;color:var(--muted);font-size:.83rem}
+.dock{position:fixed;z-index:6;bottom:15px;left:50%;transform:translateX(-50%);width:min(580px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#241d34;border:1px solid #745ea0;border-radius:15px;box-shadow:0 12px 40px #000b;font-size:.9rem}.dock .btn{min-height:36px}
+dialog{max-width:min(760px,calc(100vw - 24px));width:760px;max-height:calc(100dvh - 26px);padding:0;color:var(--text);background:#1d1729;border:1px solid #624b81;border-radius:17px;box-shadow:0 30px 90px #000b}dialog::backdrop{background:#0b0813bc;backdrop-filter:blur(5px)}body:has(dialog[open]){overflow:hidden}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#1d1729;z-index:2}.modal-head h2{font-size:clamp(1.43rem,4vw,2.1rem);line-height:1.08;letter-spacing:-.05em}.modal-head p{color:var(--purple);margin-bottom:7px}.modal-body{padding:22px}.modal-body h3{margin:20px 0 6px}.modal-body p+ p{margin-top:9px}.modal-body ul{padding-left:20px}.modal-body li+li{margin-top:5px}.intro{color:#e3d8f0}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.sub{padding:12px;background:#272035;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.sub b{display:block;color:var(--purple);margin-bottom:5px}.step{display:flex;gap:10px;align-items:start;margin:5px 0;padding:9px 10px;background:#272035;border-radius:8px}.step input{accent-color:var(--accent);margin:5px 0 0}.modal-actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.status{margin-top:8px;color:var(--accent)}.copybox{display:block;width:100%;height:64px;margin-top:10px}.quiz{display:grid;gap:13px}.quiz output{display:block}.result{margin-top:15px}.result p{margin-bottom:9px}.compare-wrap{overflow:auto}.compare-table{border-collapse:collapse;width:100%;font-size:.88rem}.compare-table th,.compare-table td{border-bottom:1px solid var(--line);padding:10px;min-width:120px;text-align:left;vertical-align:top}.compare-table th:first-child{min-width:95px;color:var(--muted)}
+@media(max-width:920px){.hero-copy{width:71%}.orbit{right:-2%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.top .shell{min-height:58px}.nav{display:none}.top .btn{min-height:36px}.hero{min-height:0;margin-top:14px;border-radius:17px}.hero-copy{width:100%;padding:32px 18px 124px}.hero h1{max-width:400px}.hero p{max-width:340px}.orbit{width:200px;right:5px;top:auto;bottom:-38px;transform:none}.stats{margin-bottom:30px}.stats div{display:block;padding:8px;line-height:1.25}.stats b,.stats span{display:block}.stats span{font-size:.75rem}.stats b{font-size:1rem}.section-head{display:grid}.grid{gap:10px}.card-main{padding:11px}.card .mono{font-size:.68rem}.card h3{font-size:1.07rem}.card p{font-size:.82rem}.art{height:96px}.art-object{width:72px;height:48px}.art-object svg{width:31px;height:31px}.card-actions .btn{padding-inline:7px;min-height:36px}.card-actions .btn.square{width:36px}.calc{grid-template-columns:1fr;gap:14px;margin:29px 0}.search kbd{display:none}.split{grid-template-columns:1fr}.dock{font-size:.78rem}.dock .btn{padding-inline:8px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.hero-copy{padding-bottom:105px}.orbit{width:168px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><a class="logo" href="#" aria-label="Соло, в начало"><i>✳</i> СОЛО<span style="color:var(--purple)">.</span></a><nav class="nav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#calculator">Калькулятор</a></nav><button class="btn" id="favorites" aria-pressed="false">Избранное <span id="favorite-count">0</span></button></div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="headline"><div class="hero-copy"><div class="mono">Микропродукты для соло-вайбкодера</div><h1 id="headline">Что собрать <em>в одиночку?</em></h1><p>Шесть проектов, которые можно начать одному. Сравни объём первой версии, найди покупателя и проверь цену на пилоте.</p><div class="hero-actions"><button class="btn primary" id="match">Подобрать идею</button><button class="btn" id="random">Случайная идея</button></div></div><div class="orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-core"><i></i><svg class="glyph" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="7"/></svg></div><span class="spark a">✦</span><span class="spark b">✧</span></div></section>
+<div class="stats"><div><b>06</b><span>идей в каталоге</span></div><div><b>1–8</b><span>вечеров на демо, по оценке</span></div><div><b>490–1 490 ₽</b><span>тестовые цены</span></div></div>
+<section id="catalog" aria-labelledby="catalog-title"><div class="section-head"><div><h2 id="catalog-title">Каталог идей</h2><p>Открой карточку, чтобы посмотреть план запуска.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск по идеям" aria-label="Поиск по идеям"><kbd aria-hidden="true">/</kbd></label></div>
+<div class="toolbar"><div class="tabs" id="filters" aria-label="Категории"></div><span class="count" id="count" aria-live="polite"></span></div><div class="grid" id="grid"></div></section>
+<section class="calc" id="calculator"><div><div class="mono">Экономика запуска</div><h2>Сколько нужно продаж?</h2><p>Проверь, сколько оплат понадобится при выбранной цене. Цена в каталоге — гипотеза для первого теста.</p></div><div><div class="form-grid"><label class="field full">Идея<select id="calc-idea"></select></label><label class="field">Цена одной оплаты, ₽<input id="calc-price" type="number" min="1" max="10000000" step="1"></label><label class="field">Цель по выручке, ₽<input id="calc-target" type="number" min="1" max="1000000000" step="1" value="30000"></label></div><output class="calc-output" id="calc-result" aria-live="polite"></output><small id="calc-note"></small></div></section>
+</main>
+<footer><div class="shell">СОЛО · Оценки времени и цен нужны для планирования первого теста.</div></footer>
+<aside class="dock" id="dock" hidden aria-label="Сравнение проектов"><span id="dock-text"></span><div><button class="btn" id="clear-compare">Сбросить</button> <button class="btn primary" id="compare">Сравнить</button></div></aside>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><div><p class="mono" id="modal-label"></p><h2 id="modal-title"></h2></div><button class="btn square" id="close" aria-label="Закрыть">×</button></div><div class="modal-body" id="modal-content"></div></dialog>
+<script>
+'use strict';
+const ideas = [
+{id:'estimate',keywords:'смета Excel XLSX',name:'Что изменилось в смете?',category:'Документы',color:'#c9b0ff',icon:'table',days:[2,4],price:490,unit:'за сравнение',model:'once',audience:'Монтажные компании, сметчики и интерьерные студии',summary:'Два Excel-файла на входе. На выходе — строки, из-за которых выросла итоговая сумма.',mvp:'Сопоставление строк по артикулу, разница цены и количества, сводка добавленных и удалённых позиций.',skip:'PDF, OCR и автоопределение произвольной структуры Excel.',channel:'Сметчики и студии из открытых каталогов. Покажи отчёт по двум версиям одной демонстрационной сметы.',risk:'Дубли артикулов и разные структуры файлов. Для пилота фиксируй один шаблон и явно показывай дубли.',steps:['Собери две сметы с четырьмя видами изменений и заранее посчитай итог вручную.','Сделай загрузку XLSX, сопоставление по артикулу и таблицу изменений.','Проверь на обезличенной паре файлов покупателя и предложи платное следующее сравнение.'],pitch:'Могу показать, какие позиции изменили общую сумму между двумя версиями вашей сметы, на обезличенном примере. Следующее сравнение — 490 ₽.'},
+{id:'mockup',name:'Мокап партии',category:'Креатив',color:'#ffad9a',icon:'shirt',days:[4,7],price:1490,unit:'в месяц за мастерскую',model:'monthly',audience:'Мастерские мерча и небольшие типографии',summary:'Логотип на изделии, одна ссылка для клиента и понятный статус согласования.',mvp:'Три шаблона изделий, размещение PNG, публичная ссылка на одну версию макета и кнопки согласования.',skip:'3D, генерация фотографий, печать этикеток и CRM.',channel:'Выбери мастерскую с открытым каталогом и покажи согласование на вымышленном бренде и одном типовом изделии.',risk:'Требования к печатным файлам различаются. Согласовывай внешний вид. Подготовка к печати остаётся отдельной операцией.',steps:['Подготовь три шаблона и сделай перетаскивание и масштабирование логотипа.','Добавь сохранение макета и страницу согласования по ссылке.','Проведи один заказ мастерской через демо и спроси, готова ли она использовать его на следующих заказах.'],pitch:'Покажу, как отправить клиенту макет мерча ссылкой и получить согласование в одном месте. Стоимость после пробного заказа — 1 490 ₽ в месяц.'},
+{id:'class',name:'Занятие пропало?',category:'Автоматизация',color:'#d9ff83',icon:'calendar',days:[5,8],price:1490,unit:'в месяц за филиал',model:'monthly',audience:'Администраторы детских студий и языковых школ',summary:'Один список пропусков и отработок вместо ручной сверки расписания и переписок.',mvp:'Ссылка для отметки пропуска, очередь отработок, список свободных мест и ручное подтверждение администратором.',skip:'Электронный журнал, платежи, автоматическая рассылка и интеграции с CRM.',channel:'Покажи администратору сценарий на расписании одной группы и предложи проверить на заявках за неделю.',risk:'У студий разные правила отработок. Начни с одного набора правил и используй обезличенные данные в демо.',steps:['Зафиксируй правила одной студии и смоделируй три типовых пропуска.','Собери форму и очередь с подтверждением отработок.','Дай администратору отработать одну неделю и сравни количество ручных действий.'],pitch:'Могу собрать очередь пропусков и отработок для одной группы, чтобы администратор видел свободные места и текущие заявки. После пилота — 1 490 ₽ в месяц за филиал.'},
+{id:'returns',name:'Разбор возвратов',category:'Документы',color:'#8de1ff',icon:'box',days:[2,5],price:990,unit:'за отчёт',model:'once',audience:'Продавцы маркетплейсов с десятками SKU',summary:'Причины возвратов по товарам и список позиций, которые стоит разобрать в первую очередь.',mvp:'Один формат выгрузки, группировка причин по SKU и доля возвратов при наличии данных о продажах.',skip:'Подключение по API, прогнозы и анализ нескольких площадок сразу.',channel:'Покажи тестовый отчёт в сообществе продавцов и предложи анализ одной товарной категории.',risk:'Возвраты без знаменателя показывают объём, а доля требует сопоставимого периода продаж.',steps:['Возьми тестовую выгрузку одного формата и опиши обязательные колонки.','Сгруппируй причины и проверь формулу доли на данных с продажами и без них.','Покажи продавцу три проблемных SKU и предложи платный отчёт по одной категории.'],pitch:'Могу показать, какие причины возврата повторяются по вашим товарам. Если есть данные продаж, посчитаю и долю возвратов. Отчёт по одной категории — 990 ₽.'},
+{id:'move',name:'Где лежит зарядка?',category:'Личное',color:'#ffd77d',icon:'qr',days:[1,3],price:490,unit:'за переезд',model:'once',audience:'Люди, которые собирают вещи перед переездом',summary:'QR-наклейки на коробки и поиск по содержимому всех коробок.',mvp:'Карточка коробки с фото и списком, QR-наклейки для печати и поиск по названию вещи.',skip:'Трекинг доставки, распознавание вещей на фото и каталог для склада.',channel:'Короткое видео с реальным сценарием распаковки. Для первых показов — сообщества про переезд и перевозчики.',risk:'Редкая покупка. Проверяй готовность оплатить комплект наклеек до разработки подписки.',steps:['Сделай три карточки коробок с фото и поиском.','Распечатай этикетки и проверь сканирование с телефона.','Предложи готовый комплект человеку перед переездом и посмотри, пользуется ли он поиском при распаковке.'],pitch:'Сделал QR-наклейки для коробок: в телефоне можно найти вещь по названию и сразу увидеть номер коробки. Комплект на один переезд — 490 ₽.'},
+{id:'fair',name:'Витрина для ярмарки',category:'Креатив',color:'#ffa9dc',icon:'store',days:[2,4],price:690,unit:'за мероприятие',model:'once',audience:'Художники, керамисты и другие участники ярмарок',summary:'QR-каталог работ с ценами и заявками на бронь прямо у стенда.',mvp:'Карточки изделий с фото и ценой, QR на витрину, форма брони и ручное подтверждение автором.',skip:'Доставка, маркетплейс, касса и встроенные платежи.',channel:'Собери демо для одного участника ближайшего маркета по согласованному списку изделий.',risk:'Бронь может пересечься с продажей на месте. Автор должен быстро менять доступность изделия.',steps:['Собери мобильную витрину на шесть изделий.','Добавь бронирование с ручным подтверждением и печатный QR.','Попроси участника провести одну ярмарку с витриной и посмотреть, были ли заявки по QR.'],pitch:'Могу сделать QR-витрину работ для одного маркета: с фото, ценами и заявками на бронь. Стоимость на мероприятие — 690 ₽.'}
+];
+const paths={
+table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18m-11-5v11m6-11v11"/>',
+shirt:'<path d="M8 4 3 6l-2 5 5 2v7h12v-7l5-2-2-5-5-2c0 3-8 3-8 0Z"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+box:'<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10m-5-16 9 4"/>',
+qr:'<path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 2v-2h3m-3 7h3v-4h4v-3m0 7h-1"/>',
+store:'<path d="M4 10v10h16V10M2 9l2-5h16l2 5v2a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2V9Zm7 11v-4h6v4"/>',
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+columns:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/>'
+};
+const el = id => document.getElementById(id);
+const icon = name => '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';
+const format = new Intl.NumberFormat('ru-RU');
+const rub = value => format.format(value)+' ₽';
+const duration = idea => idea.days.join('–')+' веч.';
+const price = idea => rub(idea.price)+' '+idea.unit;
+const categories = ['Все', ...new Set(ideas.map(idea => idea.category))];
+const findIdea = id => ideas.find(idea => idea.id === id);
+const load = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem('solo-studio-v1-'+key)) ?? fallback; }
+  catch { return fallback; }
+};
+function save(key,value) {
+  try { localStorage.setItem('solo-studio-v1-'+key, JSON.stringify(value)); return true; }
+  catch { return false; }
+}
+const saved = new Set(load('saved',[]));
+const checked = load('steps',{});
+const selected = new Set();
+let category = 'Все';
+let savedOnly = false;
+let lastRandom;
+const modal = el('modal');
+const content = el('modal-content');
+const grid = el('grid');
+const search = el('search');
+
+categories.forEach(name => {
+  const button = document.createElement('button');
+  button.className = 'btn';
+  button.textContent = name;
+  button.addEventListener('click', () => { category = name; render(); });
+  el('filters').append(button);
+});
+
+function visibleIdeas() {
+  const query = search.value.toLowerCase().trim();
+  return ideas.filter(idea => (category === 'Все' || idea.category === category)
+    && (!savedOnly || saved.has(idea.id))
+    && [idea.name,idea.category,idea.summary,idea.audience,idea.keywords].join(' ').toLowerCase().includes(query));
+}
+function render(focusAction,focusId) {
+  const shown = visibleIdeas();
+  el('favorites').setAttribute('aria-pressed',String(savedOnly));
+  el('favorite-count').textContent = saved.size;
+  el('count').textContent = 'Показано '+shown.length+' из '+ideas.length;
+  for (const button of el('filters').children) button.setAttribute('aria-pressed',String(button.textContent === category));
+  grid.innerHTML = shown.map(idea => `
+    <article class="card" style="--art:${idea.color}">
+      <div class="art"><div class="art-object">${icon(idea.icon)}</div>
+      <button class="card-save" data-action="save" data-id="${idea.id}" aria-pressed="${saved.has(idea.id)}" aria-label="Избранное — ${idea.name}">${icon('star')}</button></div>
+      <div class="card-main"><div class="mono">${idea.category} · ${duration(idea)} на демо</div><h3>${idea.name}</h3><p>${idea.summary}</p>
+      <div class="price">${rub(idea.price)} <small>${idea.unit}</small></div>
+      <div class="card-actions"><button class="btn" data-action="open" data-id="${idea.id}" aria-label="Открыть идею — ${idea.name}">Открыть идею</button>
+      <button class="btn square" data-action="compare" data-id="${idea.id}" aria-pressed="${selected.has(idea.id)}" aria-label="Сравнить — ${idea.name}" ${selected.size === 3 && !selected.has(idea.id) ? 'disabled' : ''}>${icon('columns')}</button></div></div>
+    </article>`).join('') || '<p class="empty">В этой подборке нет идей. Попробуй изменить фильтр или поиск.</p>';
+  el('dock').hidden = !selected.size;
+  el('dock-text').textContent = 'Для сравнения · '+selected.size+' из 3';
+  el('compare').disabled = selected.size < 2;
+  if (focusAction) (grid.querySelector('[data-action="'+focusAction+'"][data-id="'+focusId+'"]') || el('favorites')).focus();
+}
+grid.addEventListener('click', event => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const {action,id} = button.dataset;
+  if (action === 'open') { showIdea(findIdea(id)); return; }
+  if (action === 'save') {
+    if (saved.has(id)) saved.delete(id); else saved.add(id);
+    save('saved', [...saved]);
+  }
+  if (action === 'compare') {
+    if (selected.has(id)) selected.delete(id); else if (selected.size < 3) selected.add(id);
+  }
+  render(action,id);
+});
+search.addEventListener('input', () => render());
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !modal.open && !event.ctrlKey && !event.metaKey
+      && !event.target.matches('input, textarea, select, [contenteditable]')) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+el('favorites').addEventListener('click', () => {
+  savedOnly = !savedOnly;
+  category = 'Все';
+  search.value = '';
+  render();
+  el('catalog').scrollIntoView();
+});
+
+function showModal(label,title,markup) {
+  el('modal-label').textContent = label;
+  el('modal-title').textContent = title;
+  content.innerHTML = markup;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+  el('close').focus();
+}
+el('close').addEventListener('click', () => modal.close());
+modal.addEventListener('click', event => {
+  if (event.target !== modal) return;
+  const rect = modal.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+});
+function showIdea(idea) {
+  const ticks = new Set(checked[idea.id] || []);
+  showModal(idea.category+' · '+duration(idea)+' на демо',idea.name,`
+    <p class="intro">${idea.summary}</p>
+    <div class="split"><div class="sub"><b>Первая версия</b>${idea.mvp}</div><div class="sub"><b>За рамками MVP</b>${idea.skip}</div>
+    <div class="sub"><b>Покупатель</b>${idea.audience}</div><div class="sub"><b>Тестовая цена</b>${price(idea)}</div></div>
+    <h3>Где найти первого покупателя</h3><p>${idea.channel}</p>
+    <h3>Что проверить заранее</h3><p>${idea.risk}</p>
+    <h3>План запуска <small id="progress">${ticks.size}/3</small></h3>
+    ${idea.steps.map((step,index) => `<label class="step"><input type="checkbox" data-step="${index}" ${ticks.has(index) ? 'checked' : ''}><span>${step}</span></label>`).join('')}
+    <div class="modal-actions"><button class="btn primary" id="use-calc">Открыть калькулятор</button><button class="btn" id="copy-brief">Скопировать ТЗ</button><button class="btn" id="copy-pitch">Скопировать оффер</button></div>
+    <div class="status" id="status" role="status"></div><textarea class="copybox" id="copybox" readonly hidden aria-label="Текст для копирования"></textarea>`);
+  for (const input of content.querySelectorAll('[data-step]')) input.addEventListener('change', () => {
+    const index = Number(input.dataset.step);
+    if (input.checked) ticks.add(index); else ticks.delete(index);
+    checked[idea.id] = [...ticks];
+    el('progress').textContent = ticks.size+'/3';
+    if (!save('steps',checked)) el('status').textContent = 'Браузер ограничил сохранение. Отметки доступны до закрытия страницы.';
+  });
+  el('use-calc').addEventListener('click', () => {
+    el('calc-idea').value = idea.id;
+    applyPrice();
+    modal.close();
+    el('calculator').scrollIntoView();
+    el('calc-target').focus({preventScroll:true});
+  });
+  el('copy-brief').addEventListener('click', () => copyText(
+    ['Собери первую версию продукта «'+idea.name+'».','Пользователи: '+idea.audience+'.','Основной сценарий: '+idea.mvp,'За рамками первой версии: '+idea.skip,'Проверки: '+idea.risk,'Критерий готовности: пользователь проходит основной сценарий от начала до результата на демонстрационных данных.'].join('\n')));
+  el('copy-pitch').addEventListener('click', () => copyText(idea.pitch));
+}
+async function copyText(value) {
+  const status = el('status');
+  const box = el('copybox');
+  try {
+    await navigator.clipboard.writeText(value);
+    box.hidden = true;
+    status.textContent = 'Скопировано';
+  } catch {
+    box.value = value;
+    box.hidden = false;
+    box.select();
+    status.textContent = 'Текст выделен. Нажми Ctrl+C или ⌘C.';
+  }
+}
+el('random').addEventListener('click', () => {
+  const pool = ideas.filter(idea => idea.id !== lastRandom);
+  const idea = pool[Math.floor(Math.random()*pool.length)];
+  lastRandom = idea.id;
+  showIdea(idea);
+});
+el('clear-compare').addEventListener('click', () => { selected.clear(); render(); el('search').focus(); });
+el('compare').addEventListener('click', () => {
+  const items = [...selected].map(findIdea);
+  const rows = [
+    ['Время на демо',duration],['Покупатель',idea=>idea.audience],['Цена для теста',price],
+    ['Первая версия',idea=>idea.mvp],['Главный риск',idea=>idea.risk]
+  ];
+  showModal('Выбрано '+items.length,'Сравнение проектов',`<div class="compare-wrap" tabindex="0" aria-label="Таблица сравнения"><table class="compare-table"><thead><tr><th scope="col">Критерий</th>${items.map(idea=>'<th scope="col">'+idea.name+'</th>').join('')}</tr></thead><tbody>${rows.map(([label,value])=>'<tr><th scope="row">'+label+'</th>'+items.map(idea=>'<td>'+value(idea)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`);
+});
+
+el('match').addEventListener('click', () => {
+  showModal('Подборщик','Что у тебя есть для старта?',`
+    <form class="quiz" id="quiz">
+      <label class="field">Сколько вечеров готов выделить на демо?<select name="time"><option value="2">До 2</option><option value="4" selected>До 4</option><option value="8">До 8</option></select></label>
+      <label class="field">Что хочется собрать?<select name="area"><option value="">Неважно</option>${categories.slice(1).map(name=>'<option>'+name+'</option>').join('')}</select></label>
+      <label class="field">Как хочешь брать оплату?<select name="model"><option value="">Любой вариант</option><option value="once">За использование</option><option value="monthly">По подписке</option></select></label>
+      <button class="btn primary" type="submit">Показать варианты</button>
+    </form><div class="result" id="quiz-result" aria-live="polite"></div>`);
+  el('quiz').addEventListener('submit', event => {
+    event.preventDefault();
+    const answers = new FormData(event.currentTarget);
+    const limit = Number(answers.get('time'));
+    const area = answers.get('area');
+    const model = answers.get('model');
+    const candidates = ideas.filter(idea => idea.days[0] <= limit).map(idea => ({
+      idea, score:(area && area===idea.category ? 3 : 0)+(model && model===idea.model ? 2 : 0)+(idea.days[1]<=limit ? 1 : 0)
+    })).sort((a,b) => b.score-a.score || a.idea.days[0]-b.idea.days[0]);
+    const exact = candidates.filter(({idea}) => (!area || idea.category===area) && (!model || idea.model===model) && idea.days[1]<=limit);
+    const displayed = (exact.length ? exact : candidates).slice(0,3);
+    const result = el('quiz-result');
+    result.innerHTML = '<p>'+(exact.length ? 'Подходят по выбранным условиям.' : 'Ближайшие варианты. Проверь категорию, оплату и верхнюю оценку времени.')+'</p>'+
+      displayed.map(({idea}) => `<div class="sub result"><b>${idea.name}</b><p>${idea.category} · ${duration(idea)} · ${price(idea)}</p><button class="btn" data-result="${idea.id}">Открыть идею</button></div>`).join('');
+    for (const button of result.querySelectorAll('[data-result]')) button.addEventListener('click', () => showIdea(findIdea(button.dataset.result)));
+  });
+});
+const calcIdea = el('calc-idea');
+const calcPrice = el('calc-price');
+const calcTarget = el('calc-target');
+calcIdea.innerHTML = ideas.map(idea => '<option value="'+idea.id+'">'+idea.name+'</option>').join('');
+function applyPrice() {
+  calcPrice.value = findIdea(calcIdea.value).price;
+  calculate();
+}
+function calculate() {
+  const unit = findIdea(calcIdea.value).model === 'monthly' ? 'за месяц подписки' : 'по выбранному числу покупок';
+  const valid = calcPrice.value && calcPrice.validity.valid && calcTarget.value && calcTarget.validity.valid;
+  el('calc-note').textContent = valid ? 'Валовая выручка '+unit+'. Расходы и налоги за пределами расчёта.' : 'Укажи целые положительные значения в обоих полях.';
+  if (!valid) { el('calc-result').textContent = '—'; return; }
+  const quantity = Math.ceil(calcTarget.valueAsNumber/calcPrice.valueAsNumber);
+  el('calc-result').textContent = format.format(quantity)+' оплат · '+rub(quantity*calcPrice.valueAsNumber);
+}
+calcIdea.addEventListener('change', applyPrice);
+for (const input of [calcPrice,calcTarget]) input.addEventListener('input',calculate);
+applyPrice();
+render();
+</script>
+</body>
+</html>
