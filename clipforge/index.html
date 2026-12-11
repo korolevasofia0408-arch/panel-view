@@ -782,6 +782,11 @@ $('export').addEventListener('click',async()=>{
   }
 });
 activateDemo();
+const sharedVideo=new URLSearchParams(location.search).get('video');
+if(sharedVideo){
+  $('video-url').value=sharedVideo;resetLink();
+  if(classifyLink().id)importLink(true);
+}
 requestAnimationFrame(tick);
 icons();
 </script>
