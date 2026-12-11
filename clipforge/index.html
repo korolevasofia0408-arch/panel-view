@@ -22,41 +22,46 @@
 
 body{background:radial-gradient(ellipse at 38% 0%,#1c2221 0,transparent 47%),#0d1010}.intro{padding-block:26px}.card{background:#16191a}.brandmark{background:#def69b}.stage{background:radial-gradient(ellipse at 50% 45%,#34433b,#191f1e 69%)}.phone{width:min(250px,82vw);border-radius:8px}.drop{background:#1d2521;border-color:#51634f}.switch{display:flex;padding:3px;border:1px solid #343a36;background:#101313;border-radius:10px;gap:3px;margin-bottom:14px}.switch button{flex:1;background:transparent;color:#aab3ae;border:0;border-radius:7px;min-height:33px;font:600 12px Inter,sans-serif;transition:background .16s}.switch button:hover,.switch button[aria-pressed=true]{background:#303a32;color:#e3f7c0}.url-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.frame{border-top:1px solid var(--line);padding:10px 15px}.frame summary{cursor:pointer;color:#c8d3ca;font-size:12px}.color-field{border:1px solid var(--line);padding:8px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:4px}.color-field input{width:29px;height:26px;background:none;border:0;cursor:pointer}.position-label{margin:14px 0 6px;font-size:12px;color:var(--muted)}input[type=range]{accent-color:var(--lime)}#design-panel output{justify-self:end;grid-column:2;grid-row:1}#font-size{grid-column:1/-1;padding:0;height:22px}.phone canvas{touch-action:none}.phone canvas:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}#text-panel>.field{margin-top:12px}.status[data-error=true]:not(:empty){display:inline-block;background:#352321;padding:9px 14px;border-radius:8px}
 @media(max-width:550px){.phone{width:210px}.source-col{display:contents}.source-col section:nth-child(2){order:4}.intro .btn{width:100%}}
+
+:root{color-scheme:light;--base:#f3f2ef;--ink:#221f27;--panel:#fff;--line:#dedbdc;--muted:#6b6672;--lime:#6738d4;--warn:#923528}
+body{background:#f3f2ef;color:var(--ink)}.shell{max-width:1340px;padding-inline:clamp(16px,4vw,58px)}.top{background:#fcfbf9;border-color:var(--line)}.topline{height:56px}.brand{font-size:21px;letter-spacing:-.055em}.brandmark{background:#25212d;color:#e5ccff;border-radius:10px;width:33px;height:33px}.privacy{color:#69636b}.intro{padding:24px 0 20px;align-items:center}.intro h1{font-size:clamp(34px,4vw,50px);letter-spacing:-.065em}.intro p{font-size:14px;color:#625b66}.btn{background:#f8f6f9;color:#302935;border-color:#ddd8df}.btn:not(:disabled):hover{background:#ebe7f0;border-color:#beb3cb}.btn.primary,.btn.accent{background:#6638cf;border-color:#6638cf;color:white}.btn.primary:not(:disabled):hover,.btn.accent:not(:disabled):hover{background:#5126b5;color:white;border-color:#5126b5}.intro .btn{min-height:44px;padding-inline:20px;box-shadow:0 4px 11px #5726a426}
+.grid-app{grid-template-columns:minmax(0,1.58fr) minmax(325px,.94fr);gap:22px}.card{background:#fefefe;border:1px solid #dcd7df;box-shadow:0 8px 24px #25162d08;border-radius:16px}.card-head{min-height:50px;padding:12px 20px}.card-head h2{font-size:16px}.badge{background:#f5f2f7;border-color:#e4dfe8;color:#615869}.stage{min-height:0;padding:16px;background:radial-gradient(ellipse at 50% 70%,#413b4c,#29252e 60%,#28242d)}.stage:before{opacity:.52;background-image:radial-gradient(#9f92aa 1px,transparent 1px);background-size:16px 16px}.phone{width:clamp(170px,23vh,260px);border:1px solid #746779;border-radius:8px}.player{padding:12px 18px 16px;gap:8px}.frame{padding:7px 18px}.frame summary{color:#5d5666}.time{color:#4d4755}.timeline-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:650;color:#44394c;margin-bottom:4px}.timeline-title small{font-weight:450;color:#706478}.track{overflow:visible;margin-inline:6px;border-color:#dfd7e8;background:repeating-linear-gradient(90deg,#e7e1ef 0 4px,#f5f2f7 4px 7px)}.selection{background:#c9afedaa;border-color:#8652c3;border-inline-width:1px}.playline{background:#3a254a}.handle{position:absolute;top:-2px;bottom:-2px;width:13px;padding:0;transform:translateX(-50%);border:1px solid #7541ba;border-radius:4px;background:#783dbb;touch-action:none;cursor:ew-resize}.handle:after{content:'';position:absolute;top:10px;bottom:10px;left:5px;width:2px;background:#f8ecff}.scale,.field,.help,.label,.foot{color:#6b6173}.field input,.field select,textarea,.cue input{background:#fbfafc;color:#2d2632;border-color:#d6cedd}.trimrow .btn{color:#61526f}.toolnav{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f3f8;border-bottom:1px solid #ddd6e3;padding:6px;gap:4px}.toolnav button{min-height:42px;border:1px solid transparent;color:#665d6d;background:transparent;border-radius:9px;font-weight:650}.toolnav button[aria-pressed=true]{color:#50239e;background:white;border-color:#ddd0ee;box-shadow:0 2px 6px #30203812}.toolnav button:hover,.text-btn:hover{color:#5628aa}.workbench .card-head{padding-top:18px;border:0}.workbench .card-body{padding:6px 20px 20px}.switch{background:#f1eef4;border-color:#e4dfe8}.switch button{color:#6f6478}.switch button:hover,.switch button[aria-pressed=true]{background:white;color:#42265d;box-shadow:0 1px 5px #34213d17}.drop{min-height:135px;color:#442b65;background:#f8f4ff;border:1.5px dashed #bda4d7}.drop .icon{color:#7343ae;width:28px;height:28px}.drop:hover,.drop.drag{background:#f0e7fd;border-color:#8044bf}.source-name{color:#40334a;font-weight:650;padding-top:18px}.text-btn{display:inline-block;background:none;border:0;padding:8px 0;font:650 12px Inter,sans-serif;color:#6635aa;text-decoration:underline;text-underline-offset:3px}.url-actions{margin-top:12px}.url-actions .btn{min-height:39px}.switch button,.btn,.toolnav button,.looks button{transition:background .16s,box-shadow .16s}.candidate,.cue{background:#f8f6fa;color:#352c3f;border-color:#e0d9e7}.candidate{padding:12px}.candidate span{color:#6931a3;font-weight:700}.color-field{border-color:#ddd4e6}.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.looks button{background:#302937;color:#ece3f3;border:2px solid transparent;border-radius:10px;display:grid;place-items:center;gap:6px;padding:10px 3px;font-size:11px}.looks button[aria-pressed=true]{border-color:#9c61e4}.looks b{font-size:22px;line-height:1.1;border-radius:4px;padding:2px 5px}.looks button:nth-child(1) b{background:#cff578;color:#192111}.looks button:nth-child(2) b{background:#141218;color:white}.looks button:nth-child(3) b{color:#fff;text-shadow:1px 2px #121015}.banner{background:#ede5fa;color:#4f2f6d;border-color:#d9c4ef}.banner progress{accent-color:#7841b9}.status[data-error=true]:not(:empty){background:#fbe7e2;color:#8d3122}#youtube-player{width:100%;aspect-ratio:16/9;border:0;background:#29242b;border-radius:8px}#link-recovery{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.url-actions,.trimrow{flex-wrap:wrap}.trimrow input{min-width:60px}.card input,.card select{accent-color:#7940bb}.btn:focus-visible,canvas:focus-visible{outline-color:#8843d8}
+@media(min-width:801px){.workbench{position:sticky;top:12px}}
+@media(max-width:800px){.grid-app{display:flex;flex-direction:column;gap:14px}.grid-app>.card{width:100%}.workbench{order:-1}.intro{display:flex;flex-direction:row;align-items:center}.intro .btn{width:auto}.intro p{max-width:330px}.topright .privacy{display:none}.stage{padding:13px}.phone{width:180px}}
+@media(max-width:460px){.shell{padding-inline:12px}.intro h1{font-size:35px}.intro p{font-size:12px}.intro .btn{padding-inline:10px;font-size:11px}.workbench .card-head,.workbench .card-body{padding-inline:14px}.drop{min-height:95px}.card-head{min-height:44px}.btn{white-space:normal}.trimrow .btn{font-size:10px}}
 </style>
 </head>
 <body class="antialiased">
-<header class="top"><div class="shell topline"><div class="brand"><div class="brandmark"><i data-lucide="scissors" class="icon" aria-hidden="true"></i></div>ClipForge</div><div class="topright"><span class="privacy"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Видео остаётся на устройстве</span><button class="btn" id="demo"><i data-lucide="flask-conical" class="icon" aria-hidden="true"></i> Демо</button></div></div></header>
+<header class="top"><div class="shell topline"><div class="brand"><div class="brandmark"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16 20 4"/></svg></div>ClipForge</div><div class="topright"><span class="privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4v6q0 6-8 10-8-4-8-10V6zM8 12l3 3 5-6"/></svg> Видео остаётся на устройстве</span><button class="btn" id="demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg> Демо</button></div></div></header>
 <main class="shell">
-<div class="intro"><div><h1>Монтаж клипа</h1><p>Добавь видео, выбери фрагмент на шкале и оформи субтитры.</p></div><button class="btn primary" id="export"><i data-lucide="download" class="icon" aria-hidden="true"></i> Скачать клип</button></div>
+<div class="intro"><div><h1>Клип-студия</h1><p>Выбери отрывок и преврати его в вертикальное видео.</p></div><button class="btn primary" id="export"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Экспорт клипа</button></div>
 <div class="banner" id="job" hidden><span id="job-label" role="status"></span><progress id="progress" max="100"></progress><button id="cancel" class="btn tiny">Отмена</button></div>
 <div class="grid-app" id="editor">
-<aside class="col source-col">
-<section class="card"><div class="card-head"><h2>Источник видео</h2><span class="badge" id="source-kind">Демо</span></div><div class="card-body">
-<div class="switch" aria-label="Источник видео"><button id="local-mode" aria-pressed="true">Файл</button><button id="url-mode" aria-pressed="false">Ссылка</button></div>
-<div id="url-panel" hidden><label class="field">Прямая ссылка на видео<input id="video-url" type="url" placeholder="https://example.com/video.mp4"></label><div class="url-actions"><button class="btn accent" id="url-edit">Открыть в редакторе</button><button class="btn" id="url-save">Скачать исходник</button></div><p class="help" id="url-status" role="status">Подойдёт ссылка на сам видеофайл.</p></div>
-<button id="drop" class="drop"><i data-lucide="upload-cloud" class="icon" aria-hidden="true"></i><strong>Загрузить видео</strong><small>MP4, WebM или MOV</small></button>
-<input type="file" id="video-file" accept="video/*,.mkv,.mov" hidden>
-<div class="source-name"><i data-lucide="film" class="icon" aria-hidden="true"></i><span id="source-name">Демо · Как выбрать идею</span><small id="source-length">00:45</small></div>
-<p class="help" id="source-help">Демо содержит графику и тестовые субтитры.</p>
-</div></section>
-<section class="card"><div class="card-head"><h2>Идеи для нарезки</h2><i data-lucide="sparkles" class="icon" aria-hidden="true"></i></div><div class="card-body"><div class="ideas" id="ideas"></div><p class="help" id="ideas-help">Подсказки появляются по репликам в субтитрах.</p></div></section>
-</aside>
-<section class="card"><div class="card-head"><h2>Предпросмотр клипа</h2><span class="badge">9:16 · 720 × 1280</span></div>
+<section class="card"><div class="card-head"><h2>Монтажный стол</h2><span class="badge">9:16 · 720 × 1280</span></div>
 <div class="stage"><div class="phone"><canvas tabindex="0" title="Перетащи субтитры или передвинь их стрелками" id="canvas" width="720" height="1280" aria-label="Предпросмотр вертикального клипа"></canvas></div></div>
-<details class="frame"><summary>Кадрирование видео</summary><div class="config"><label class="field">Вписать видео<select id="framing"><option value="cover">Заполнить кадр</option><option value="fit">Фон с размытием</option></select></label><label class="field">Горизонтальный кадр<input id="crop" type="range" min="0" max="100" value="50" aria-label="Горизонтальный сдвиг кадра"></label></div></details><div class="player"><div class="controls"><div class="playgroup"><button class="btn iconbtn" id="play" aria-label="Воспроизвести"><i data-lucide="play" class="icon" aria-hidden="true"></i></button><button class="btn iconbtn" id="rewind" aria-label="К началу клипа"><i data-lucide="skip-back" class="icon" aria-hidden="true"></i></button><span class="time" id="time">00:00 / 00:45</span></div><span class="badge" id="clip-length">Клип · 30 с</span></div>
-<div class="timeline"><div class="track"><div id="selection" class="selection"></div><div id="playline" class="playline"></div><input id="scrub" class="scrub" type="range" min="0" max="45" step="0.01" value="0" aria-label="Позиция видео"></div><div class="scale"><span>00:00</span><span id="scale-end">00:45</span></div></div>
+<details class="frame"><summary>Кадрирование видео</summary><div class="config"><label class="field">Вписать видео<select id="framing"><option value="cover">Заполнить кадр</option><option value="fit">Фон с размытием</option></select></label><label class="field">Горизонтальный кадр<input id="crop" type="range" min="0" max="100" value="50" aria-label="Горизонтальный сдвиг кадра"></label></div></details><div class="player"><div class="controls"><div class="playgroup"><button class="btn iconbtn" id="play" aria-label="Воспроизвести"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 15 9-15 9z"/></svg></button><button class="btn iconbtn" id="rewind" aria-label="К началу клипа"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 5-11 7 11 7zM4 5v14"/></svg></button><span class="time" id="time">00:00 / 00:45</span></div><span class="badge" id="clip-length">Клип · 30 с</span></div>
+<div class="timeline"><div class="timeline-title">Границы клипа <small>Потяни за края выделения</small></div><div class="track"><div id="selection" class="selection"></div><div id="playline" class="playline"></div><input id="scrub" class="scrub" type="range" min="0" max="45" step="0.01" value="0" aria-label="Позиция видео"><button id="trim-left" class="handle" aria-label="Начало выделения, перемещение стрелками"></button><button id="trim-right" class="handle" aria-label="Конец выделения, перемещение стрелками"></button></div><div class="scale"><span>00:00</span><span id="scale-end">00:45</span></div></div>
 <div class="trim"><label class="field">Начало клипа<div class="trimrow"><input id="start" type="text" inputmode="decimal" value="00:00.0"><button class="btn tiny" id="set-start" type="button" aria-label="Поставить начало по курсору">Поставить</button></div></label><label class="field">Конец клипа<div class="trimrow"><input id="end" type="text" inputmode="decimal" value="00:30.0"><button class="btn tiny" id="set-end" type="button" aria-label="Поставить конец по курсору">Поставить</button></div></label></div>
 </div></section>
-<section class="card"><div class="card-head"><h2>Субтитры</h2><span class="badge" id="cue-count">0 реплик</span></div><div class="card-body">
+<aside class="workbench card"><nav class="toolnav" aria-label="Инструменты монтажа"><button id="nav-source" aria-pressed="true">Видео</button><button id="nav-ideas" aria-pressed="false">Фрагменты</button><button id="nav-captions" aria-pressed="false">Субтитры</button></nav>
+<section id="tool-source"><div class="card-head"><h2>Источник видео</h2><span class="badge" id="source-kind">Демо</span></div><div class="card-body">
+<div class="switch" aria-label="Источник видео"><button id="local-mode" aria-pressed="false">С компьютера</button><button id="url-mode" aria-pressed="true">По ссылке</button></div>
+<div id="url-panel"><label class="field">Адрес видео<input id="video-url" type="url" placeholder="https://example.com/video.mp4"></label><div class="url-actions"><button class="btn primary" id="url-edit">Открыть в редакторе</button><button class="btn" id="url-save">Скачать исходник</button></div><p class="help" id="url-status" role="status">Для монтажа вставь адрес видеофайла. Для YouTube можно выбрать отрывок по времени.</p><div id="link-recovery" hidden><a id="open-source" class="btn" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a><button class="btn" id="recover-file">Выбрать файл</button></div><button id="example-link" class="text-btn">Попробовать на примере MP4 →</button>
+<section id="youtube-tools" hidden><iframe id="youtube-player" title="Фрагмент YouTube" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="config"><label class="field">Начало<input id="yt-start" value="00:00"></label><label class="field">Конец<input id="yt-end" value="00:30"></label></div><button id="yt-cut" class="btn">Посмотреть отрывок</button> <a class="text-btn" id="yt-open" target="_blank" rel="noopener noreferrer">Открыть отрывок ↗</a><p class="help">Для монтажа с субтитрами и экспорта загрузи исходный файл.</p></section></div>
+<button id="drop" class="drop" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a5 5 0 0 1-1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7m-6 4V10m-4 4 4-4 4 4"/></svg><strong>Выбрать видео</strong><small>или перетащи сюда MP4, WebM, MOV</small></button>
+<input type="file" id="video-file" accept="video/*,.mkv,.mov" hidden>
+<div class="source-name"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16"/></svg><span id="source-name">Демо · Как выбрать идею</span><small id="source-length">00:45</small></div>
+<p class="help" id="source-help">Демо содержит графику и тестовые субтитры.</p>
+</div></section><section id="tool-ideas" hidden><div class="card-head"><h2>Идеи для нарезки</h2><i data-lucide="sparkles" class="icon" aria-hidden="true"></i></div><div class="card-body"><div class="ideas" id="ideas"></div><p class="help" id="ideas-help">Подсказки появляются по репликам в субтитрах.</p></div></section><section id="tool-captions" hidden><div class="card-head"><h2>Субтитры</h2><span class="badge" id="cue-count">0 реплик</span></div><div class="card-body">
 <div class="switch"><button id="design-mode" aria-pressed="true">Оформление</button><button id="text-mode" aria-pressed="false">Текст и речь</button></div><section id="text-panel" hidden><div class="caption-bar"><button class="btn accent wide" id="transcribe"><i data-lucide="audio-lines" class="icon" aria-hidden="true"></i> Распознать речь в клипе</button><div class="caption-actions"><button class="btn" id="import"><i data-lucide="file-up" class="icon" aria-hidden="true"></i> Импорт SRT</button><button class="btn" id="export-srt"><i data-lucide="file-down" class="icon" aria-hidden="true"></i> Скачать SRT</button></div><input type="file" id="srt-file" accept=".srt,.vtt,text/plain,text/vtt" hidden><p class="help">Автораспознавание — до 90 с, первый запуск скачивает модель.</p></div>
 <label class="field">Язык речи<select id="language"><option value="">Авто</option><option value="russian">Русский</option><option value="english">Английский</option></select></label>
 <div class="divider"></div><div class="cue-toolbar"><span class="label">Текст и таймкоды</span><button class="btn tiny" id="add-cue"><i data-lucide="plus" class="icon" aria-hidden="true"></i> Реплика</button></div><div id="cues" class="cues"></div></section>
-<section id="design-panel"><label class="field">Стиль субтитров<select id="style"><option value="lime">Маркер</option><option value="white">Тёмная плашка</option><option value="outline">Контур</option><option value="none">Скрыть субтитры</option></select></label>
+<section id="design-panel"><div class="looks"><button data-look="lime" aria-pressed="true"><b>Аа</b>Маркер</button><button data-look="white"><b>Аа</b>Плашка</button><button data-look="outline"><b>Аа</b>Контур</button></div><label class="field">Стиль субтитров<select id="style"><option value="lime">Маркер</option><option value="white">Тёмная плашка</option><option value="outline">Контур</option><option value="none">Скрыть субтитры</option></select></label>
 <div class="config"><label class="color-field">Текст<input id="ink" type="color" value="#172009"></label><label class="color-field">Фон / контур<input id="paper" type="color" value="#d8fa81"></label></div>
 <label class="field">Размер текста <output id="size-value">48 px</output><input id="font-size" type="range" min="28" max="76" value="48"></label>
 <div class="position-label">Положение в кадре</div><div class="switch"><button id="pos-top">Сверху</button><button id="pos-mid">По центру</button><button id="pos-low" aria-pressed="true">Снизу</button></div>
 <p class="help">Перетащи надпись прямо на кадре. Оформление применяется ко всем репликам клипа.</p></section>
-</div></section>
+</div></section></aside>
 </div>
 <p class="foot"><span class="status" id="status" role="status" aria-live="polite"></span> <a class="btn tiny" id="download" hidden>Скачать клип повторно</a></p>
 </main><video id="video" playsinline preload="auto" hidden></video>
@@ -118,6 +123,7 @@ function updateWindow(){
   $('start').value=format(start,true);$('end').value=format(end,true);
   $('selection').style.left=(100*start/duration)+'%';
   $('selection').style.width=(100*(end-start)/duration)+'%';
+  $('trim-left').style.left=100*start/duration+'%';$('trim-right').style.left=100*end/duration+'%';
   $('clip-length').textContent='Клип · '+Number((end-start).toFixed(1))+' с';
   $('scrub').max=duration;
   $('scale-end').textContent=format(duration);
@@ -142,7 +148,7 @@ $('scrub').addEventListener('input',event=>{pause();setPosition(Number(event.tar
 $('rewind').addEventListener('click',()=>{pause();setPosition(start);});
 function playIcon(){
   $('play').setAttribute('aria-label',playing?'Пауза':'Воспроизвести');
-  $('play').innerHTML='<i data-lucide="'+(playing?'pause':'play')+'" class="icon" aria-hidden="true"></i>';
+  $('play').innerHTML=playing?'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14"/></svg>':'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 15 9-15 9z"/></svg>';
   icons();
 }
 function pause(){
@@ -163,26 +169,19 @@ $('play').addEventListener('click',async()=>{
   }catch{report('Не удалось воспроизвести видео.',true);}
 });
 function drawDemo(t){
-  const color=ctx.createLinearGradient(0,0,720,1280);
-  color.addColorStop(0,'#1c3229');color.addColorStop(.63,'#0e201a');color.addColorStop(1,'#091211');
-  ctx.fillStyle=color;ctx.fillRect(0,0,720,1280);
-  ctx.strokeStyle='#c9f88625';ctx.lineWidth=1;
-  for(let x=28;x<720;x+=34){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1280);ctx.stroke();}
-  for(let y=24;y<1280;y+=34){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(720,y);ctx.stroke();}
-  ctx.save();ctx.translate(360,590);ctx.rotate(-.27+t*.014);
-  for(let ring=0;ring<7;ring++){
-    ctx.beginPath();ctx.ellipse(0,0,305-ring*13,185+ring*13,ring*.31,0,Math.PI*2);
-    ctx.strokeStyle=ring===2?'#e1fd92':'#9bc27555';ctx.lineWidth=ring===2?3:2;ctx.stroke();
+  ctx.save();
+  const g=ctx.createLinearGradient(0,0,600,1280);
+  g.addColorStop(0,'#ffb59d');g.addColorStop(.42,'#fa7056');g.addColorStop(1,'#792e63');
+  ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
+  ctx.translate(390,640);ctx.rotate(-.56+.04*Math.sin(t*.3));
+  for(let i=40;i>=0;i--){
+    const q=i/40;
+    ctx.beginPath();ctx.ellipse(75*Math.sin(q*4+t*.22),i*5-60,272-i*2.7,85+i*.8,q*.8,0,Math.PI*2);
+    ctx.fillStyle='hsl('+(254+q*45)+' 64% '+(28+q*39)+'%)';ctx.fill();
+    ctx.strokeStyle='#e7c6ff';ctx.lineWidth=1.6;ctx.stroke();
   }
-  for(let i=0;i<34;i++){
-    const length=11+95*Math.abs(Math.sin(i*.53+t*1.6))*Math.sin(i/34*Math.PI);
-    ctx.fillStyle=i%4===0?'#f0ffda':'#c6f672';
-    ctx.fillRect(-202+i*12,-length/2,5,length);
-  }
-  ctx.restore();
-  ctx.fillStyle='#caefb1';ctx.font='650 23px Inter, sans-serif';ctx.fillText('CLIPFORGE / DEMO',44,73);
-  ctx.fillStyle='#f9fff4';ctx.font='800 61px Inter, sans-serif';ctx.fillText('Как найти идею',44,178);ctx.fillText('для проекта',44,249);
-  ctx.fillStyle='#9bb49c';ctx.font='500 24px Inter, sans-serif';ctx.fillText('Редактор вертикального видео',45,298);
+  ctx.restore();ctx.fillStyle='#2d1f33';ctx.font='700 23px Inter, sans-serif';ctx.fillText('CLIPFORGE   /   ДЕМО',48,77);
+  ctx.font='900 83px Inter, sans-serif';ctx.fillText('Идея для',45,207);ctx.fillText('соло-проекта',45,300,632);
 }
 function drawVideo(){
   const naturalW=video.videoWidth,naturalH=video.videoHeight;
@@ -218,13 +217,20 @@ function switchPair(first,second,a,b,selected){
   $(first).setAttribute('aria-pressed',String(selected));$(second).setAttribute('aria-pressed',String(!selected));
   $(a).hidden=!selected;$(b).hidden=selected;
 }
-function designMode(on){switchPair('design-mode','text-mode','design-panel','text-panel',on);}
+function showTool(name){
+  for(const key of ['source','ideas','captions']){
+    $('tool-'+key).hidden=key!==name;$('nav-'+key).setAttribute('aria-pressed',String(key===name));
+  }
+}
+for(const key of ['source','ideas','captions'])$('nav-'+key).onclick=()=>showTool(key);
+function designMode(on){showTool('captions');switchPair('design-mode','text-mode','design-panel','text-panel',on);}
 $('design-mode').onclick=()=>designMode(true);
 $('text-mode').onclick=()=>designMode(false);
 $('local-mode').onclick=()=>switchPair('local-mode','url-mode','drop','url-panel',true);
 $('url-mode').onclick=()=>{switchPair('local-mode','url-mode','drop','url-panel',false);$('video-url').focus();};
 const presets={lime:['#172009','#d8fa81'],white:['#ffffff','#15191c'],outline:['#ffffff','#101213']};
 $('style').addEventListener('change',()=>{
+  syncLooks();
   const colors=presets[$('style').value];
   if(colors){$('ink').value=colors[0];$('paper').value=colors[1];}
   draw();
@@ -232,6 +238,20 @@ $('style').addEventListener('change',()=>{
 for(const id of ['ink','paper','font-size'])$(id).addEventListener('input',()=>{
   $('size-value').textContent=$('font-size').value+' px';draw();
 });
+function syncLooks(){for(const btn of document.querySelectorAll('[data-look]'))btn.setAttribute('aria-pressed',String(btn.dataset.look===$('style').value));}
+for(const btn of document.querySelectorAll('[data-look]'))btn.onclick=()=>{$('style').value=btn.dataset.look;$('style').dispatchEvent(new Event('change'));};
+for(const [id,left] of [['trim-left',true],['trim-right',false]]){
+  const handle=$(id);
+  function trimTo(t){
+    const gap=Math.min(.5,duration);
+    const v=left?clamp(t,0,end-gap):clamp(t,start+gap,duration);
+    if(left)start=v;else end=v;
+    setPosition(v);updateWindow();
+  }
+  handle.onpointerdown=e=>{pause();handle.setPointerCapture(e.pointerId);};
+  handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId)){const r=handle.parentElement.getBoundingClientRect();trimTo((e.clientX-r.left)/r.width*duration);}};
+  handle.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pause();trimTo((left?start:end)+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:.1));}};
+}
 const positions={'pos-top':230,'pos-mid':640,'pos-low':1050};
 function moveCaption(x,y){
   captionPos.x=clamp(x,0,720);captionPos.y=clamp(y,0,1280);
@@ -317,7 +337,7 @@ function activateDemo(){
   if(busy)return;
   pause();releaseMovie();movie=null;duration=45;start=0;end=30;demoTime=0;
   $('source-kind').textContent='Демо';$('source-name').textContent='Демо · Как выбрать идею';
-  $('source-help').textContent='Демо содержит графику и тестовые субтитры.';
+  $('source-help').textContent='На монтажном столе открыт пример. Загрузи видео, чтобы заменить его.';
   setCues(sample.map(([start,end,text])=>({start,end,text})));updateWindow();report();
 }
 $('demo').addEventListener('click',activateDemo);
@@ -334,8 +354,8 @@ async function loadMovie(file){
     if(!Number.isFinite(probe.duration)||!probe.videoWidth)throw Error('Нужен файл с видеодорожкой и известной длительностью.');
     releaseMovie();mediaURL=url;movie=file;duration=probe.duration;start=0;end=Math.min(30,duration);
     video.src=url;$('source-kind').textContent='Локально';$('source-name').textContent=file.name;
-    $('source-help').textContent='Настрой границы клипа или импортируй готовые субтитры.';
-    setCues([]);updateWindow();designMode(false);report('Видео загружено.');return true;
+    $('source-help').textContent='Передвинь края выделения на шкале. Открой «Субтитры», чтобы добавить текст.';
+    setCues([]);updateWindow();showTool('source');report('Видео загружено.');return true;
   }catch(error){URL.revokeObjectURL(url);report(error.message,true);}
   finally{probe.removeAttribute('src');probe.load();}
 }
@@ -344,14 +364,54 @@ $('video-file').addEventListener('change',event=>{loadMovie(event.target.files[0
 for(const event of ['dragenter','dragover'])$('drop').addEventListener(event,e=>{e.preventDefault();$('drop').classList.add('drag');});
 $('drop').addEventListener('dragleave',()=>$('drop').classList.remove('drag'));
 $('drop').addEventListener('drop',event=>{event.preventDefault();$('drop').classList.remove('drag');loadMovie(event.dataTransfer.files[0]);});
+let youtubeId='';
+function classifyLink(){
+  const raw=$('video-url').value.trim();
+  let url;
+  try{url=new URL(/^https?:/i.test(raw)?raw:'https://'+raw);}catch{return {};}
+  if(!raw||!['https:','http:'].includes(url.protocol)||!url.hostname.includes('.')||url.username||url.password)return {};
+  const host=url.hostname.toLowerCase(),parts=url.pathname.split('/').filter(Boolean);
+  if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be'].includes(host)){
+    const id=host==='youtu.be'?parts[0]:url.searchParams.get('v')||(['shorts','embed','live'].includes(parts[0])?parts[1]:'');
+    return {url,platform:'YouTube',id:/^[a-zA-Z0-9_-]{11}$/.test(id||'')?id:null};
+  }
+  if(/(^|\.)(tiktok\.com|vkvideo\.ru|rutube\.ru|vimeo\.com|instagram\.com|vk\.com)$/.test(host)&&!(/\.(mp4|webm|mov)$/i.test(url.pathname)))return {url,platform:host};
+  if(host==='github.com'&&parts[2]==='blob')url=new URL('https://raw.githubusercontent.com/'+[...parts.slice(0,2),...parts.slice(3)].join('/'));
+  if(['dropbox.com','www.dropbox.com'].includes(host)){url.searchParams.delete('dl');url.searchParams.set('raw','1');}
+  return {url};
+}
+function youtubeRange(){
+  const a=parseTime($('yt-start').value),b=parseTime($('yt-end').value);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||Math.floor(b)<=Math.floor(a)){ $('url-status').textContent='Конец должен быть позже начала хотя бы на секунду.';return;}
+  const href='https://www.youtube.com/embed/'+youtubeId+'?start='+Math.floor(a)+'&end='+Math.floor(b);
+  $('youtube-player').src=href;$('yt-open').href=href;$('url-status').textContent='Выбран отрывок '+format(a)+' – '+format(b)+'.';
+}
+function resetLink(){
+  youtubeId='';$('youtube-tools').hidden=true;$('youtube-player').removeAttribute('src');$('link-recovery').hidden=true;
+  const {platform,id}=classifyLink();$('url-edit').textContent=id?'Выбрать отрывок':'Открыть в редакторе';
+  $('url-save').hidden=!!platform;
+  $('url-status').textContent=id?'YouTube · можно задать начало и конец отрывка.':platform?'Для монтажа с этой площадки понадобится видеофайл.':'Для монтажа вставь адрес видеофайла.';
+}
+$('video-url').addEventListener('input',resetLink);
+$('yt-cut').onclick=youtubeRange;
+$('recover-file').onclick=()=>$('video-file').click();
+$('example-link').onclick=()=>{
+  $('video-url').value=new URL('ClipForge-example.mp4',location.protocol==='file:'?'https://korolevasofia0408-arch.github.io/panel-view/clipforge/':location.href).href;
+  resetLink();importLink(true);
+};
 async function importLink(edit){
   if(busy)return;
   const status=$('url-status');
-  let url;
-  try{
-    url=new URL($('video-url').value.trim());
-    if(!['https:','http:'].includes(url.protocol))throw Error();
-  }catch{status.textContent='Вставь полный адрес видеофайла, начиная с https://.';return;}
+  const {url,platform,id}=classifyLink();
+  if(!url){status.textContent='Вставь адрес видео, например https://site.ru/video.mp4.';return;}
+  $('open-source').href=url.href;
+  if(platform){
+    $('link-recovery').hidden=false;
+    if(id){pause();youtubeId=id;$('youtube-tools').hidden=false;youtubeRange();}
+    else status.textContent='Это страница площадки. Открой оригинал, сохрани доступный тебе файл и выбери его здесь.';
+    return;
+  }
+  $('link-recovery').hidden=true;
   const controller=new AbortController();
   setJob('link','Загружаем исходник…',()=>controller.abort());
   status.textContent='Получаем видео…';
@@ -360,12 +420,13 @@ async function importLink(edit){
     const response=await fetch(url.href,{signal:controller.signal,credentials:'omit'});
     if(!response.ok)throw Error('Сервер вернул ошибку '+response.status+'. Проверь ссылку.');
     const mime=(response.headers.get('Content-Type')||'').split(';')[0];
-    if(mime&&!mime.startsWith('video/')&&!['application/octet-stream','binary/octet-stream','application/mp4'].includes(mime))
+    if(/^(text\/html|application\/(json|xhtml\+xml))$/i.test(mime))
       throw Error('По ссылке открывается страница или другой формат. Нужен прямой адрес видеофайла.');
     const blob=await response.blob();
     const name=new URL(response.url||url.href).pathname.split('/').pop()||'video';
     file=new File([blob],name.includes('.')?name:name+({'video/webm':'.webm','video/quicktime':'.mov','video/mp4':'.mp4'}[mime]||''),{type:mime});
   }catch(error){
+    $('link-recovery').hidden=error.name==='AbortError';
     status.textContent=error.name==='AbortError'?'Загрузка отменена.':error instanceof TypeError?'Браузер не получил файл. Проверь ссылку или скачай видео с исходного сайта и добавь через «Файл».':error.message;
     return;
   }finally{setJob();}
