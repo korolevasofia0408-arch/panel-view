@@ -19,16 +19,21 @@
 @media(max-width:835px){.grid-app{grid-template-columns:1fr 1fr}.source-col{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px}.stage{min-height:0}.caption-actions{grid-template-columns:1fr}.privacy{display:none}}
 @media(max-width:550px){.grid-app,.source-col{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column;padding:22px 0 15px}.topline{height:55px}.stage{padding:12px}.phone{width:185px}.caption-actions{grid-template-columns:1fr 1fr}.topright .btn{min-height:32px}.topright .btn .icon{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:radial-gradient(ellipse at 38% 0%,#1c2221 0,transparent 47%),#0d1010}.intro{padding-block:26px}.card{background:#16191a}.brandmark{background:#def69b}.stage{background:radial-gradient(ellipse at 50% 45%,#34433b,#191f1e 69%)}.phone{width:min(250px,82vw);border-radius:8px}.drop{background:#1d2521;border-color:#51634f}.switch{display:flex;padding:3px;border:1px solid #343a36;background:#101313;border-radius:10px;gap:3px;margin-bottom:14px}.switch button{flex:1;background:transparent;color:#aab3ae;border:0;border-radius:7px;min-height:33px;font:600 12px Inter,sans-serif;transition:background .16s}.switch button:hover,.switch button[aria-pressed=true]{background:#303a32;color:#e3f7c0}.url-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.frame{border-top:1px solid var(--line);padding:10px 15px}.frame summary{cursor:pointer;color:#c8d3ca;font-size:12px}.color-field{border:1px solid var(--line);padding:8px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:4px}.color-field input{width:29px;height:26px;background:none;border:0;cursor:pointer}.position-label{margin:14px 0 6px;font-size:12px;color:var(--muted)}input[type=range]{accent-color:var(--lime)}#design-panel output{justify-self:end;grid-column:2;grid-row:1}#font-size{grid-column:1/-1;padding:0;height:22px}.phone canvas{touch-action:none}.phone canvas:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}#text-panel>.field{margin-top:12px}.status[data-error=true]:not(:empty){display:inline-block;background:#352321;padding:9px 14px;border-radius:8px}
+@media(max-width:550px){.phone{width:210px}.source-col{display:contents}.source-col section:nth-child(2){order:4}.intro .btn{width:100%}}
 </style>
 </head>
 <body class="antialiased">
 <header class="top"><div class="shell topline"><div class="brand"><div class="brandmark"><i data-lucide="scissors" class="icon" aria-hidden="true"></i></div>ClipForge</div><div class="topright"><span class="privacy"><i data-lucide="shield-check" class="icon" aria-hidden="true"></i> Видео остаётся на устройстве</span><button class="btn" id="demo"><i data-lucide="flask-conical" class="icon" aria-hidden="true"></i> Демо</button></div></div></header>
 <main class="shell">
-<div class="intro"><div><h1>Студия коротких видео</h1><p>Обрежь подкаст или стрим, добавь субтитры и собери вертикальный клип.</p></div><button class="btn primary" id="export"><i data-lucide="download" class="icon" aria-hidden="true"></i> Экспорт клипа</button></div>
+<div class="intro"><div><h1>Монтаж клипа</h1><p>Добавь видео, выбери фрагмент на шкале и оформи субтитры.</p></div><button class="btn primary" id="export"><i data-lucide="download" class="icon" aria-hidden="true"></i> Скачать клип</button></div>
 <div class="banner" id="job" hidden><span id="job-label" role="status"></span><progress id="progress" max="100"></progress><button id="cancel" class="btn tiny">Отмена</button></div>
 <div class="grid-app" id="editor">
 <aside class="col source-col">
-<section class="card"><div class="card-head"><h2>Исходник</h2><span class="badge" id="source-kind">Демо</span></div><div class="card-body">
+<section class="card"><div class="card-head"><h2>Источник видео</h2><span class="badge" id="source-kind">Демо</span></div><div class="card-body">
+<div class="switch" aria-label="Источник видео"><button id="local-mode" aria-pressed="true">Файл</button><button id="url-mode" aria-pressed="false">Ссылка</button></div>
+<div id="url-panel" hidden><label class="field">Прямая ссылка на видео<input id="video-url" type="url" placeholder="https://example.com/video.mp4"></label><div class="url-actions"><button class="btn accent" id="url-edit">Открыть в редакторе</button><button class="btn" id="url-save">Скачать исходник</button></div><p class="help" id="url-status" role="status">Подойдёт ссылка на сам видеофайл.</p></div>
 <button id="drop" class="drop"><i data-lucide="upload-cloud" class="icon" aria-hidden="true"></i><strong>Загрузить видео</strong><small>MP4, WebM или MOV</small></button>
 <input type="file" id="video-file" accept="video/*,.mkv,.mov" hidden>
 <div class="source-name"><i data-lucide="film" class="icon" aria-hidden="true"></i><span id="source-name">Демо · Как выбрать идею</span><small id="source-length">00:45</small></div>
@@ -37,15 +42,20 @@
 <section class="card"><div class="card-head"><h2>Идеи для нарезки</h2><i data-lucide="sparkles" class="icon" aria-hidden="true"></i></div><div class="card-body"><div class="ideas" id="ideas"></div><p class="help" id="ideas-help">Подсказки появляются по репликам в субтитрах.</p></div></section>
 </aside>
 <section class="card"><div class="card-head"><h2>Предпросмотр клипа</h2><span class="badge">9:16 · 720 × 1280</span></div>
-<div class="stage"><div class="phone"><canvas id="canvas" width="720" height="1280" aria-label="Предпросмотр вертикального клипа"></canvas></div></div>
-<div class="player"><div class="controls"><div class="playgroup"><button class="btn iconbtn" id="play" aria-label="Воспроизвести"><i data-lucide="play" class="icon" aria-hidden="true"></i></button><button class="btn iconbtn" id="rewind" aria-label="К началу клипа"><i data-lucide="skip-back" class="icon" aria-hidden="true"></i></button><span class="time" id="time">00:00 / 00:45</span></div><span class="badge" id="clip-length">Клип · 30 с</span></div>
+<div class="stage"><div class="phone"><canvas tabindex="0" title="Перетащи субтитры или передвинь их стрелками" id="canvas" width="720" height="1280" aria-label="Предпросмотр вертикального клипа"></canvas></div></div>
+<details class="frame"><summary>Кадрирование видео</summary><div class="config"><label class="field">Вписать видео<select id="framing"><option value="cover">Заполнить кадр</option><option value="fit">Фон с размытием</option></select></label><label class="field">Горизонтальный кадр<input id="crop" type="range" min="0" max="100" value="50" aria-label="Горизонтальный сдвиг кадра"></label></div></details><div class="player"><div class="controls"><div class="playgroup"><button class="btn iconbtn" id="play" aria-label="Воспроизвести"><i data-lucide="play" class="icon" aria-hidden="true"></i></button><button class="btn iconbtn" id="rewind" aria-label="К началу клипа"><i data-lucide="skip-back" class="icon" aria-hidden="true"></i></button><span class="time" id="time">00:00 / 00:45</span></div><span class="badge" id="clip-length">Клип · 30 с</span></div>
 <div class="timeline"><div class="track"><div id="selection" class="selection"></div><div id="playline" class="playline"></div><input id="scrub" class="scrub" type="range" min="0" max="45" step="0.01" value="0" aria-label="Позиция видео"></div><div class="scale"><span>00:00</span><span id="scale-end">00:45</span></div></div>
 <div class="trim"><label class="field">Начало клипа<div class="trimrow"><input id="start" type="text" inputmode="decimal" value="00:00.0"><button class="btn tiny" id="set-start" type="button" aria-label="Поставить начало по курсору">Поставить</button></div></label><label class="field">Конец клипа<div class="trimrow"><input id="end" type="text" inputmode="decimal" value="00:30.0"><button class="btn tiny" id="set-end" type="button" aria-label="Поставить конец по курсору">Поставить</button></div></label></div>
 </div></section>
 <section class="card"><div class="card-head"><h2>Субтитры</h2><span class="badge" id="cue-count">0 реплик</span></div><div class="card-body">
-<div class="caption-bar"><button class="btn accent wide" id="transcribe"><i data-lucide="audio-lines" class="icon" aria-hidden="true"></i> Распознать речь в клипе</button><div class="caption-actions"><button class="btn" id="import"><i data-lucide="file-up" class="icon" aria-hidden="true"></i> Импорт SRT</button><button class="btn" id="export-srt"><i data-lucide="file-down" class="icon" aria-hidden="true"></i> Скачать SRT</button></div><input type="file" id="srt-file" accept=".srt,.vtt,text/plain,text/vtt" hidden><p class="help">Автораспознавание — до 90 с, первый запуск скачивает модель.</p></div>
-<div class="config"><label class="field">Вписать видео<select id="framing"><option value="cover">Заполнить кадр</option><option value="fit">Фон с размытием</option></select></label><label class="field">Оформление текста<select id="style"><option value="lime">Лайм</option><option value="white">Белый</option><option value="none">Скрыть в клипе</option></select></label><label class="field">Язык речи<select id="language"><option value="">Авто</option><option value="russian">Русский</option><option value="english">Английский</option></select></label><label class="field">Горизонтальный кадр<input id="crop" type="range" min="0" max="100" value="50" aria-label="Горизонтальный сдвиг кадра"></label></div>
-<div class="divider"></div><div class="cue-toolbar"><span class="label">Текст и таймкоды</span><button class="btn tiny" id="add-cue"><i data-lucide="plus" class="icon" aria-hidden="true"></i> Реплика</button></div><div id="cues" class="cues"></div>
+<div class="switch"><button id="design-mode" aria-pressed="true">Оформление</button><button id="text-mode" aria-pressed="false">Текст и речь</button></div><section id="text-panel" hidden><div class="caption-bar"><button class="btn accent wide" id="transcribe"><i data-lucide="audio-lines" class="icon" aria-hidden="true"></i> Распознать речь в клипе</button><div class="caption-actions"><button class="btn" id="import"><i data-lucide="file-up" class="icon" aria-hidden="true"></i> Импорт SRT</button><button class="btn" id="export-srt"><i data-lucide="file-down" class="icon" aria-hidden="true"></i> Скачать SRT</button></div><input type="file" id="srt-file" accept=".srt,.vtt,text/plain,text/vtt" hidden><p class="help">Автораспознавание — до 90 с, первый запуск скачивает модель.</p></div>
+<label class="field">Язык речи<select id="language"><option value="">Авто</option><option value="russian">Русский</option><option value="english">Английский</option></select></label>
+<div class="divider"></div><div class="cue-toolbar"><span class="label">Текст и таймкоды</span><button class="btn tiny" id="add-cue"><i data-lucide="plus" class="icon" aria-hidden="true"></i> Реплика</button></div><div id="cues" class="cues"></div></section>
+<section id="design-panel"><label class="field">Стиль субтитров<select id="style"><option value="lime">Маркер</option><option value="white">Тёмная плашка</option><option value="outline">Контур</option><option value="none">Скрыть субтитры</option></select></label>
+<div class="config"><label class="color-field">Текст<input id="ink" type="color" value="#172009"></label><label class="color-field">Фон / контур<input id="paper" type="color" value="#d8fa81"></label></div>
+<label class="field">Размер текста <output id="size-value">48 px</output><input id="font-size" type="range" min="28" max="76" value="48"></label>
+<div class="position-label">Положение в кадре</div><div class="switch"><button id="pos-top">Сверху</button><button id="pos-mid">По центру</button><button id="pos-low" aria-pressed="true">Снизу</button></div>
+<p class="help">Перетащи надпись прямо на кадре. Оформление применяется ко всем репликам клипа.</p></section>
 </div></section>
 </div>
 <p class="foot"><span class="status" id="status" role="status" aria-live="polite"></span> <a class="btn tiny" id="download" hidden>Скачать клип повторно</a></p>
@@ -202,27 +212,83 @@ function wrapText(text,maxWidth){
   if(line)lines.push(line);
   return lines;
 }
-function drawCaptions(t){
-  const design=$('style').value;
-  if(design==='none')return;
-  const cue=cues.find(item=>item.start<=t&&item.end>t&&item.text.trim());
-  if(!cue)return;
-  ctx.font='800 48px Inter, sans-serif';
-  let lines=wrapText(cue.text,620);
-  if(lines.length>4){ctx.font='750 38px Inter, sans-serif';lines=wrapText(cue.text,630);}
-  const row=ctx.font.includes('38px')?50:60;
-  const visible=lines.slice(0,6);
-  if(lines.length>6)visible[5]=visible[5].slice(0,-2)+'…';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  visible.forEach((line,index)=>{
-    const y=1080-(visible.length-index-1)*row;
-    const width=Math.min(700,ctx.measureText(line).width+44);
-    ctx.fillStyle=design==='lime'?'#d8fa81':'#111417e8';
-    ctx.beginPath();ctx.roundRect((720-width)/2,y-row*.48,width,row*.87,12);ctx.fill();
-    ctx.fillStyle=design==='lime'?'#162009':'#fafbfa';ctx.fillText(line,360,y-2,656);
-  });
-  ctx.textAlign='start';ctx.textBaseline='alphabetic';
+const captionPos={x:360,y:1050};
+let captionBox=null, dragCaption=null;
+function switchPair(first,second,a,b,selected){
+  $(first).setAttribute('aria-pressed',String(selected));$(second).setAttribute('aria-pressed',String(!selected));
+  $(a).hidden=!selected;$(b).hidden=selected;
 }
+function designMode(on){switchPair('design-mode','text-mode','design-panel','text-panel',on);}
+$('design-mode').onclick=()=>designMode(true);
+$('text-mode').onclick=()=>designMode(false);
+$('local-mode').onclick=()=>switchPair('local-mode','url-mode','drop','url-panel',true);
+$('url-mode').onclick=()=>{switchPair('local-mode','url-mode','drop','url-panel',false);$('video-url').focus();};
+const presets={lime:['#172009','#d8fa81'],white:['#ffffff','#15191c'],outline:['#ffffff','#101213']};
+$('style').addEventListener('change',()=>{
+  const colors=presets[$('style').value];
+  if(colors){$('ink').value=colors[0];$('paper').value=colors[1];}
+  draw();
+});
+for(const id of ['ink','paper','font-size'])$(id).addEventListener('input',()=>{
+  $('size-value').textContent=$('font-size').value+' px';draw();
+});
+const positions={'pos-top':230,'pos-mid':640,'pos-low':1050};
+function moveCaption(x,y){
+  captionPos.x=clamp(x,0,720);captionPos.y=clamp(y,0,1280);
+  for(const [id,height] of Object.entries(positions))$(id).setAttribute('aria-pressed',String(x===360&&height===y));
+  draw();
+}
+for(const [id,y] of Object.entries(positions))$(id).onclick=()=>moveCaption(360,y);
+function drawCaptions(t){
+  captionBox=null;
+  const design=$('style').value;
+  const cue=cues.find(item=>item.start<=t&&item.end>t&&item.text.trim());
+  if(!cue||design==='none')return;
+  ctx.save();
+  let size=Number($('font-size').value)||48;
+  ctx.font='800 '+size+'px Inter, sans-serif';
+  let lines=wrapText(cue.text,620);
+  while(lines.length*size*1.22>1170&&size>16){
+    size-=2;ctx.font='800 '+size+'px Inter, sans-serif';lines=wrapText(cue.text,620);
+  }
+  const row=size*1.22, h=Math.min(lines.length*row,1220);
+  const w=Math.min(700,Math.max(...lines.map(line=>ctx.measureText(line).width))+40);
+  const x=clamp(captionPos.x,w/2+8,712-w/2),y=clamp(captionPos.y,h/2+8,1272-h/2);
+  captionBox={x,y,w,h};
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  lines.slice(0,Math.floor(h/row+.001)).forEach((line,i)=>{
+    const cy=y-h/2+row*(i+.5),width=ctx.measureText(line).width+36;
+    if(design==='outline'){
+      ctx.lineWidth=size*.14;ctx.strokeStyle=$('paper').value;ctx.strokeText(line,x,cy);
+    }else{
+      ctx.fillStyle=$('paper').value;ctx.beginPath();ctx.roundRect(x-width/2,cy-row*.48,width,row*.96,9);ctx.fill();
+    }
+    ctx.fillStyle=$('ink').value;ctx.fillText(line,x,cy);
+  });
+  ctx.restore();
+}
+function canvasPoint(event){
+  const r=view.getBoundingClientRect();
+  return {x:(event.clientX-r.left)*720/r.width,y:(event.clientY-r.top)*1280/r.height};
+}
+function hitsCaption(p){return captionBox&&Math.abs(p.x-captionBox.x)<=captionBox.w/2+12&&Math.abs(p.y-captionBox.y)<=captionBox.h/2+12;}
+view.addEventListener('pointerdown',e=>{
+  const p=canvasPoint(e);
+  if(!hitsCaption(p)||busy)return;
+  pause();designMode(true);view.focus({preventScroll:true});view.setPointerCapture(e.pointerId);
+  dragCaption={dx:captionBox.x-p.x,dy:captionBox.y-p.y,id:e.pointerId};
+});
+view.addEventListener('pointermove',e=>{
+  const p=canvasPoint(e);
+  if(dragCaption?.id===e.pointerId)moveCaption(p.x+dragCaption.dx,p.y+dragCaption.dy);
+  view.style.cursor=dragCaption?'grabbing':hitsCaption(p)?'grab':'default';
+});
+view.addEventListener('lostpointercapture',()=>{dragCaption=null;view.style.cursor='default';});
+view.addEventListener('keydown',e=>{
+  const offset={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!offset||!captionBox||busy)return;
+  e.preventDefault();const step=e.shiftKey?24:6;moveCaption(captionBox.x+offset[0]*step,captionBox.y+offset[1]*step);
+});
 function draw(){
   const t=position();
   if(movie)drawVideo();else drawDemo(t);
@@ -269,7 +335,7 @@ async function loadMovie(file){
     releaseMovie();mediaURL=url;movie=file;duration=probe.duration;start=0;end=Math.min(30,duration);
     video.src=url;$('source-kind').textContent='Локально';$('source-name').textContent=file.name;
     $('source-help').textContent='Настрой границы клипа или импортируй готовые субтитры.';
-    setCues([]);updateWindow();report('Видео загружено.');
+    setCues([]);updateWindow();designMode(false);report('Видео загружено.');return true;
   }catch(error){URL.revokeObjectURL(url);report(error.message,true);}
   finally{probe.removeAttribute('src');probe.load();}
 }
@@ -278,6 +344,43 @@ $('video-file').addEventListener('change',event=>{loadMovie(event.target.files[0
 for(const event of ['dragenter','dragover'])$('drop').addEventListener(event,e=>{e.preventDefault();$('drop').classList.add('drag');});
 $('drop').addEventListener('dragleave',()=>$('drop').classList.remove('drag'));
 $('drop').addEventListener('drop',event=>{event.preventDefault();$('drop').classList.remove('drag');loadMovie(event.dataTransfer.files[0]);});
+async function importLink(edit){
+  if(busy)return;
+  const status=$('url-status');
+  let url;
+  try{
+    url=new URL($('video-url').value.trim());
+    if(!['https:','http:'].includes(url.protocol))throw Error();
+  }catch{status.textContent='Вставь полный адрес видеофайла, начиная с https://.';return;}
+  const controller=new AbortController();
+  setJob('link','Загружаем исходник…',()=>controller.abort());
+  status.textContent='Получаем видео…';
+  let file;
+  try{
+    const response=await fetch(url.href,{signal:controller.signal,credentials:'omit'});
+    if(!response.ok)throw Error('Сервер вернул ошибку '+response.status+'. Проверь ссылку.');
+    const mime=(response.headers.get('Content-Type')||'').split(';')[0];
+    if(mime&&!mime.startsWith('video/')&&!['application/octet-stream','binary/octet-stream','application/mp4'].includes(mime))
+      throw Error('По ссылке открывается страница или другой формат. Нужен прямой адрес видеофайла.');
+    const blob=await response.blob();
+    const name=new URL(response.url||url.href).pathname.split('/').pop()||'video';
+    file=new File([blob],name.includes('.')?name:name+({'video/webm':'.webm','video/quicktime':'.mov','video/mp4':'.mp4'}[mime]||''),{type:mime});
+  }catch(error){
+    status.textContent=error.name==='AbortError'?'Загрузка отменена.':error instanceof TypeError?'Браузер не получил файл. Проверь ссылку или скачай видео с исходного сайта и добавь через «Файл».':error.message;
+    return;
+  }finally{setJob();}
+  if(edit){
+    const ok=await loadMovie(file);
+    status.textContent=ok?'Видео на шкале. Выбери начало и конец клипа.':$('status').textContent;
+  }else{
+    const link=document.createElement('a'),objectURL=URL.createObjectURL(file);
+    link.href=objectURL;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+    status.textContent='Исходник передан браузеру для скачивания.';
+  }
+}
+$('url-edit').onclick=()=>importLink(true);
+$('url-save').onclick=()=>importLink(false);
+$('video-url').addEventListener('keydown',e=>{if(e.key==='Enter')importLink(true);});
 function parseSrt(text){
   return text.replace(/^\uFEFF/,'').replace(/\r/g,'').split(/\n(?:[ \t]*\n)+/).flatMap(block=>{
     const lines=block.trim().split('\n'), index=lines.findIndex(line=>line.includes('-->'));
