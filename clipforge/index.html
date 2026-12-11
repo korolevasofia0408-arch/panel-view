@@ -387,31 +387,36 @@ function renderIdeas(){
 function createSpeechRunner() {
   let model;
   const modules = [
-    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.web.js',
-    'https://unpkg.com/@huggingface/transformers@3.8.1/dist/transformers.web.js'
+    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',
+    'https://unpkg.com/@huggingface/transformers@3.8.1/dist/transformers.min.js'
   ];
   async function loadModule() {
+    let lastError;
     for (const url of modules) {
       let timer;
       try {
-        return await Promise.race([
+        const runtime=await Promise.race([
           import(url),
           new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Загрузка библиотеки заняла слишком много времени.')),15000);})
         ]);
-      } catch {
+        if(typeof runtime.pipeline!=='function')throw Error('Модуль загружен без функции распознавания.');
+        return {runtime,wasmPath:new URL('./',url).href};
+      } catch(error) {
+        lastError=error;
       } finally {
         clearTimeout(timer);
       }
     }
-    throw Error('Библиотека Whisper недоступна на обоих CDN (jsDelivr и UNPKG).');
+    throw Error('Не удалось загрузить библиотеку Whisper: '+(lastError?.message||'нет ответа от CDN'));
   }
   return async ({audio,language},onProgress) => {
     if (!model) {
       onProgress({kind:'status',message:'Загружаем библиотеку Whisper'});
-      const {pipeline,env}=await loadModule();
+      const {runtime:{pipeline,env},wasmPath}=await loadModule();
       env.allowLocalModels=false;
       env.useBrowserCache=globalThis.location?.protocol!=='file:' && globalThis.location?.origin!=='null';
       env.backends.onnx.wasm.numThreads=1;
+      env.backends.onnx.wasm.wasmPaths=wasmPath;
       env.backends.onnx.wasm.proxy=false;
       onProgress({kind:'status',message:'Загружаем веса модели'});
       model=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{
