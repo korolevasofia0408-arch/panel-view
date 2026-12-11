@@ -29,6 +29,7 @@ body{background:#f3f2ef;color:var(--ink)}.shell{max-width:1340px;padding-inline:
 @media(min-width:801px){.workbench{position:sticky;top:12px}}
 @media(max-width:800px){.grid-app{display:flex;flex-direction:column;gap:14px}.grid-app>.card{width:100%}.workbench{order:-1}.intro{display:flex;flex-direction:row;align-items:center}.intro .btn{width:auto}.intro p{max-width:330px}.topright .privacy{display:none}.stage{padding:13px}.phone{width:180px}}
 @media(max-width:460px){.shell{padding-inline:12px}.intro h1{font-size:35px}.intro p{font-size:12px}.intro .btn{padding-inline:10px;font-size:11px}.workbench .card-head,.workbench .card-body{padding-inline:14px}.drop{min-height:95px}.card-head{min-height:44px}.btn{white-space:normal}.trimrow .btn{font-size:10px}}
+#youtube-tools{padding:16px 20px}#youtube-tools h2{font-size:15px}#youtube-tools .help{margin-top:8px;display:block}#desk-stage #youtube-player{display:block;width:100%;height:auto;aspect-ratio:16/9}#youtube-tools .config{max-width:420px}
 </style>
 </head>
 <body class="antialiased">
@@ -37,9 +38,9 @@ body{background:#f3f2ef;color:var(--ink)}.shell{max-width:1340px;padding-inline:
 <div class="intro"><div><h1>Клип-студия</h1><p>Выбери отрывок и преврати его в вертикальное видео.</p></div><button class="btn primary" id="export"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Экспорт клипа</button></div>
 <div class="banner" id="job" hidden><span id="job-label" role="status"></span><progress id="progress" max="100"></progress><button id="cancel" class="btn tiny">Отмена</button></div>
 <div class="grid-app" id="editor">
-<section class="card"><div class="card-head"><h2>Монтажный стол</h2><span class="badge">9:16 · 720 × 1280</span></div>
-<div class="stage"><div class="phone"><canvas tabindex="0" title="Перетащи субтитры или передвинь их стрелками" id="canvas" width="720" height="1280" aria-label="Предпросмотр вертикального клипа"></canvas></div></div>
-<details class="frame"><summary>Кадрирование видео</summary><div class="config"><label class="field">Вписать видео<select id="framing"><option value="cover">Заполнить кадр</option><option value="fit">Фон с размытием</option></select></label><label class="field">Горизонтальный кадр<input id="crop" type="range" min="0" max="100" value="50" aria-label="Горизонтальный сдвиг кадра"></label></div></details><div class="player"><div class="controls"><div class="playgroup"><button class="btn iconbtn" id="play" aria-label="Воспроизвести"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 15 9-15 9z"/></svg></button><button class="btn iconbtn" id="rewind" aria-label="К началу клипа"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 5-11 7 11 7zM4 5v14"/></svg></button><span class="time" id="time">00:00 / 00:45</span></div><span class="badge" id="clip-length">Клип · 30 с</span></div>
+<section class="card"><div class="card-head"><h2>Монтажный стол</h2><span id="format-badge" class="badge">9:16 · 720 × 1280</span></div>
+<div class="stage" id="desk-stage"><iframe hidden id="youtube-player" title="Фрагмент YouTube" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="phone" id="local-preview"><canvas tabindex="0" title="Перетащи субтитры или передвинь их стрелками" id="canvas" width="720" height="1280" aria-label="Предпросмотр вертикального клипа"></canvas></div></div>
+<section id="youtube-tools" hidden><h2>Границы отрывка YouTube</h2><div class="config"><label class="field">Начало<input id="yt-start" value="00:00"></label><label class="field">Конец<input id="yt-end" value="00:30"></label></div><button id="yt-cut" class="btn">Применить границы</button> <a class="text-btn" id="yt-open" target="_blank" rel="noopener noreferrer">Открыть отрывок ↗</a><p class="help">Для монтажа с субтитрами и экспорта загрузи исходный файл.</p><span class="help" id="yt-feedback" role="status"></span></section><details class="frame" id="local-frame"><summary>Кадрирование видео</summary><div class="config"><label class="field">Вписать видео<select id="framing"><option value="cover">Заполнить кадр</option><option value="fit">Фон с размытием</option></select></label><label class="field">Горизонтальный кадр<input id="crop" type="range" min="0" max="100" value="50" aria-label="Горизонтальный сдвиг кадра"></label></div></details><div class="player" id="local-player"><div class="controls"><div class="playgroup"><button class="btn iconbtn" id="play" aria-label="Воспроизвести"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 15 9-15 9z"/></svg></button><button class="btn iconbtn" id="rewind" aria-label="К началу клипа"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 5-11 7 11 7zM4 5v14"/></svg></button><span class="time" id="time">00:00 / 00:45</span></div><span class="badge" id="clip-length">Клип · 30 с</span></div>
 <div class="timeline"><div class="timeline-title">Границы клипа <small>Потяни за края выделения</small></div><div class="track"><div id="selection" class="selection"></div><div id="playline" class="playline"></div><input id="scrub" class="scrub" type="range" min="0" max="45" step="0.01" value="0" aria-label="Позиция видео"><button id="trim-left" class="handle" aria-label="Начало выделения, перемещение стрелками"></button><button id="trim-right" class="handle" aria-label="Конец выделения, перемещение стрелками"></button></div><div class="scale"><span>00:00</span><span id="scale-end">00:45</span></div></div>
 <div class="trim"><label class="field">Начало клипа<div class="trimrow"><input id="start" type="text" inputmode="decimal" value="00:00.0"><button class="btn tiny" id="set-start" type="button" aria-label="Поставить начало по курсору">Поставить</button></div></label><label class="field">Конец клипа<div class="trimrow"><input id="end" type="text" inputmode="decimal" value="00:30.0"><button class="btn tiny" id="set-end" type="button" aria-label="Поставить конец по курсору">Поставить</button></div></label></div>
 </div></section>
@@ -47,7 +48,7 @@ body{background:#f3f2ef;color:var(--ink)}.shell{max-width:1340px;padding-inline:
 <section id="tool-source"><div class="card-head"><h2>Источник видео</h2><span class="badge" id="source-kind">Демо</span></div><div class="card-body">
 <div class="switch" aria-label="Источник видео"><button id="local-mode" aria-pressed="false">С компьютера</button><button id="url-mode" aria-pressed="true">По ссылке</button></div>
 <div id="url-panel"><label class="field">Адрес видео<input id="video-url" type="url" placeholder="https://example.com/video.mp4"></label><div class="url-actions"><button class="btn primary" id="url-edit">Открыть в редакторе</button><button class="btn" id="url-save">Скачать исходник</button></div><p class="help" id="url-status" role="status">Для монтажа вставь адрес видеофайла. Для YouTube можно выбрать отрывок по времени.</p><div id="link-recovery" hidden><a id="open-source" class="btn" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a><button class="btn" id="recover-file">Выбрать файл</button></div><button id="example-link" class="text-btn">Попробовать на примере MP4 →</button>
-<section id="youtube-tools" hidden><iframe id="youtube-player" title="Фрагмент YouTube" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="config"><label class="field">Начало<input id="yt-start" value="00:00"></label><label class="field">Конец<input id="yt-end" value="00:30"></label></div><button id="yt-cut" class="btn">Посмотреть отрывок</button> <a class="text-btn" id="yt-open" target="_blank" rel="noopener noreferrer">Открыть отрывок ↗</a><p class="help">Для монтажа с субтитрами и экспорта загрузи исходный файл.</p></section></div>
+</div>
 <button id="drop" class="drop" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a5 5 0 0 1-1-10 7 7 0 0 1 13 3 4 4 0 0 1-1 7m-6 4V10m-4 4 4-4 4 4"/></svg><strong>Выбрать видео</strong><small>или перетащи сюда MP4, WebM, MOV</small></button>
 <input type="file" id="video-file" accept="video/*,.mkv,.mov" hidden>
 <div class="source-name"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16"/></svg><span id="source-name">Демо · Как выбрать идею</span><small id="source-length">00:45</small></div>
@@ -101,7 +102,7 @@ function setJob(kind,label,cancel){
   $('job-label').textContent=label||'';
   $('progress').removeAttribute('value');
   $('editor').inert=!!kind;
-  $('export').disabled=!!kind;
+  $('export').disabled=!!kind||!!youtubeId;
   $('demo').disabled=!!kind;
 }
 $('cancel').addEventListener('click',()=>cancelJob?.());
@@ -335,7 +336,7 @@ function setCues(items){
 }
 function activateDemo(){
   if(busy)return;
-  pause();releaseMovie();movie=null;duration=45;start=0;end=30;demoTime=0;
+  switchDesk();pause();releaseMovie();movie=null;duration=45;start=0;end=30;demoTime=0;
   $('source-kind').textContent='Демо';$('source-name').textContent='Демо · Как выбрать идею';
   $('source-help').textContent='На монтажном столе открыт пример. Загрузи видео, чтобы заменить его.';
   setCues(sample.map(([start,end,text])=>({start,end,text})));updateWindow();report();
@@ -352,7 +353,7 @@ async function loadMovie(file){
       if(probe.readyState>=1)resolve();
     });
     if(!Number.isFinite(probe.duration)||!probe.videoWidth)throw Error('Нужен файл с видеодорожкой и известной длительностью.');
-    releaseMovie();mediaURL=url;movie=file;duration=probe.duration;start=0;end=Math.min(30,duration);
+    switchDesk();releaseMovie();mediaURL=url;movie=file;duration=probe.duration;start=0;end=Math.min(30,duration);
     video.src=url;$('source-kind').textContent='Локально';$('source-name').textContent=file.name;
     $('source-help').textContent='Передвинь края выделения на шкале. Открой «Субтитры», чтобы добавить текст.';
     setCues([]);updateWindow();showTool('source');report('Видео загружено.');return true;
@@ -380,15 +381,26 @@ function classifyLink(){
   if(['dropbox.com','www.dropbox.com'].includes(host)){url.searchParams.delete('dl');url.searchParams.set('raw','1');}
   return {url};
 }
+function switchDesk(id=''){
+  youtubeId=id;
+  for(const key of ['local-preview','local-frame','local-player'])$(key).hidden=!!id;
+  for(const key of ['youtube-player','youtube-tools'])$(key).hidden=!id;
+  for(const key of ['nav-captions','nav-ideas','export'])$(key).disabled=!!id;
+  $('format-badge').textContent=id?'YouTube':'9:16 · 720 × 1280';
+  if(!id){$('youtube-player').removeAttribute('src');return;}
+  pause();showTool('source');$('download').hidden=true;
+  $('source-kind').textContent='YouTube';$('source-name').textContent='Видео с YouTube';$('source-length').textContent='';
+  $('source-help').textContent='Выбери границы под плеером на монтажном столе.';
+}
 function youtubeRange(){
   const a=parseTime($('yt-start').value),b=parseTime($('yt-end').value);
-  if(!Number.isFinite(a)||!Number.isFinite(b)||Math.floor(b)<=Math.floor(a)){ $('url-status').textContent='Конец должен быть позже начала хотя бы на секунду.';return;}
+  if(!Number.isFinite(a)||!Number.isFinite(b)||Math.floor(b)<=Math.floor(a)){ $('yt-feedback').textContent='Конец должен быть позже начала хотя бы на секунду.';return;}
   const href='https://www.youtube.com/embed/'+youtubeId+'?start='+Math.floor(a)+'&end='+Math.floor(b);
-  $('youtube-player').src=href;$('yt-open').href=href;$('url-status').textContent='Выбран отрывок '+format(a)+' – '+format(b)+'.';
+  $('youtube-player').src=href;$('yt-open').href=href;$('yt-feedback').textContent='Выбран отрывок '+format(a)+' – '+format(b)+'.';
 }
 function resetLink(){
-  youtubeId='';$('youtube-tools').hidden=true;$('youtube-player').removeAttribute('src');$('link-recovery').hidden=true;
-  const {platform,id}=classifyLink();$('url-edit').textContent=id?'Выбрать отрывок':'Открыть в редакторе';
+  $('link-recovery').hidden=true;
+  const {platform,id}=classifyLink();$('url-edit').textContent=id?'На монтажный стол':'Открыть в редакторе';
   $('url-save').hidden=!!platform;
   $('url-status').textContent=id?'YouTube · можно задать начало и конец отрывка.':platform?'Для монтажа с этой площадки понадобится видеофайл.':'Для монтажа вставь адрес видеофайла.';
 }
@@ -407,7 +419,7 @@ async function importLink(edit){
   $('open-source').href=url.href;
   if(platform){
     $('link-recovery').hidden=false;
-    if(id){pause();youtubeId=id;$('youtube-tools').hidden=false;youtubeRange();}
+    if(id){if(id!==youtubeId){$('yt-start').value='00:00';$('yt-end').value='00:30';}switchDesk(id);youtubeRange();status.textContent='Видео открыто на монтажном столе.';}
     else status.textContent='Это страница площадки. Открой оригинал, сохрани доступный тебе файл и выбери его здесь.';
     return;
   }
